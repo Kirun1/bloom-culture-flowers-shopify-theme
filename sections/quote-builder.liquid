@@ -531,45 +531,92 @@
   window.BCF_PHOTOS      = window.BCF_PHOTOS      || {}; // flowerName → image URL
   window.BCF_VARIANT_IDS = window.BCF_VARIANT_IDS || {}; // flowerName → Shopify variant GID
 
-  /* ── GraphQL query ──────────────────────────────────────────────────── */
-  var QUERY = [
-    '{ products(first: 250, query: "metafield:custom.bcf_role:*") {',
-    '    edges { node {',
-    '      title handle',
-    '      variants(first: 1) { edges { node { id price { amount } } } }',
-    '      images(first: 2) { edges { node { url } } }',
-    '      bcf_role:  metafield(namespace:"custom", key:"bcf_role")  { value }',
-    '      bcf_stems: metafield(namespace:"custom", key:"bcf_stems_per_bunch") { value }',
-    '      bcf_image: metafield(namespace:"custom", key:"bcf_quote_image") {',
-    '        reference { ... on MediaImage { image { url } } }',
-    '      }',
-    '    } }',
-    '  }',
-    '}'
-  ].join(' ');
+  /* ── Approved Title Aliases ─────────────────────────────────────────── */
+  var ALIASES = {
+    'babybreath':                          'babybreathgypsophila',
+    'whiteohara':                          'gardenrosewhiteohara',
+    'gardenrosewhiteoh':                   'gardenrosewhiteohara',
+    'hydrangeaminigreen':                  'hydrangeagreen',
+    'hydrangeawhitelarge':                 'hydrangeawhite',
+    'thistle':                             'eryngiumthistle',
+    'ranunculuswinetone':                  'ranunculuswineplum',
+    'ranunculuswinetoneburgundydeepplumb': 'ranunculuswineplum',
+    'astermontecasinolavender':            'montecasinoasterlavender'
+  };
 
-  /* ── Normalise product names for fuzzy matching ─────────────────────── */
-  function norm(s) { return String(s).toLowerCase().replace(/[^a-z0-9]/g, ''); }
+  /* ── Normalise product names for word-level plural & parenthetical matching */
+  function norm(s) {
+    var str = String(s || '').replace(/\(.*?\)/g, '').toLowerCase();
+    var words = str.match(/[a-z0-9]+/g) || [];
+    return words.map(function (w) { return w.replace(/s$/, ''); }).join('');
+  }
 
-  /* ── Sync ───────────────────────────────────────────────────────────── */
-  fetch(API_URL, {
-    method: 'POST',
-    headers: {
-      'Content-Type': 'application/json',
-      'X-Shopify-Storefront-Access-Token': TOKEN
-    },
-    body: JSON.stringify({ query: QUERY })
-  })
-  .then(function (r) { return r.ok ? r.json() : Promise.reject(r.status); })
-  .then(function (json) {
-    if (!json || !json.data || !json.data.products) return;
+  /* ── Paginated GraphQL Sync ─────────────────────────────────────────── */
+  var allEdges = [];
+  function fetchPage(cursor) {
+    var afterClause = cursor ? ', after: "' + cursor + '"' : '';
+    var query = [
+      '{ products(first: 250' + afterClause + ', query: "metafield:custom.bcf_role:*") {',
+      '    pageInfo { hasNextPage endCursor }',
+      '    edges { node {',
+      '      title handle',
+      '      variants(first: 1) { edges { node { id price { amount } } } }',
+      '      images(first: 2) { edges { node { url } } }',
+      '      bcf_role:  metafield(namespace:"custom", key:"bcf_role")  { value }',
+      '      bcf_stems: metafield(namespace:"custom", key:"bcf_stems_per_bunch") { value }',
+      '      bcf_image: metafield(namespace:"custom", key:"bcf_quote_image") {',
+      '        reference { ... on MediaImage { image { url } } }',
+      '      }',
+      '    } }',
+      '  }',
+      '}'
+    ].join(' ');
+
+    return fetch(API_URL, {
+      method: 'POST',
+      headers: {
+        'Content-Type': 'application/json',
+        'X-Shopify-Storefront-Access-Token': TOKEN
+      },
+      body: JSON.stringify({ query: query })
+    })
+    .then(function (r) { return r.ok ? r.json() : Promise.reject(r.status); })
+    .then(function (json) {
+      if (!json || !json.data || !json.data.products) return;
+      var pdata = json.data.products;
+      var edges = pdata.edges || [];
+      allEdges = allEdges.concat(edges);
+      var pageInfo = pdata.pageInfo || {};
+      if (pageInfo.hasNextPage && pageInfo.endCursor) {
+        return fetchPage(pageInfo.endCursor);
+      }
+    });
+  }
+
+  fetchPage(null)
+  .then(function () {
+    if (!allEdges.length) return;
+
+    /* Excluded flowers requested by Alison */
+    var EXCLUDED_FLOWERS = ['foxglove', 'pampas'];
+
+    /* Filter out excluded flowers from BCF_PRODUCTS static list */
+    if (window.BCF_PRODUCTS) {
+      window.BCF_PRODUCTS = window.BCF_PRODUCTS.filter(function(p){
+        var np = norm(p.name);
+        return !EXCLUDED_FLOWERS.some(function(ex){ return np.indexOf(ex) >= 0; });
+      });
+    }
 
     /* Build normalised-name → shopify data lookup */
     var shopMap = {};
-    json.data.products.edges.forEach(function (edge) {
+    allEdges.forEach(function (edge) {
       var node    = edge.node;
       var role    = node.bcf_role && node.bcf_role.value;
       if (!role) return; // skip products not yet configured for the builder
+
+      var ntitle = norm(node.title);
+      if (EXCLUDED_FLOWERS.some(function(ex){ return ntitle.indexOf(ex) >= 0; })) return; // Omit Foxglove & Pampas
 
       var variant = node.variants.edges[0] && node.variants.edges[0].node;
       if (!variant) return;
@@ -584,7 +631,7 @@
         role:      role,
         bunch:     parseFloat(variant.price.amount),
         stems:     node.bcf_stems && node.bcf_stems.value ? parseInt(node.bcf_stems.value, 10) : null,
-        variantId: variant.id,   // gid://shopify/ProductVariant/…  (needed for add-to-cart)
+        variantId: variant.id,
         image:     image
       };
     });
@@ -592,7 +639,9 @@
     /* Patch existing BCF_PRODUCTS in-place with live prices, stems & images */
     var synced = 0;
     (window.BCF_PRODUCTS || []).forEach(function (p) {
-      var hit = shopMap[norm(p.name)];
+      var np = norm(p.name);
+      var aliasKey = ALIASES[np] || np;
+      var hit = shopMap[np] || shopMap[aliasKey];
       if (!hit) return;
       p.bunch = hit.bunch;
       if (hit.stems)  p.stems = hit.stems;
@@ -614,6 +663,7 @@
 
     window.BCF_SHOPIFY_SYNCED = true;
     console.info('[BCF] Shopify sync complete — ' + synced + ' products matched.');
+    window.dispatchEvent(new CustomEvent('bcf:synced'));
   })
   .catch(function (err) {
     /* Non-blocking — builder continues with static data from quote-recipes.js */
@@ -629,6 +679,12 @@
 (function(){
   var root = document.getElementById('bcf-quote');
   var PRODUCTS = window.BCF_PRODUCTS, CATS = window.BCF_CATEGORIES;
+
+  /* Re-render collapsed row thumbnails and pickers as soon as Shopify image data arrives */
+  window.addEventListener('bcf:synced', function(){
+    if (typeof renderPalette === 'function') renderPalette();
+    if (typeof renderGalTiles === 'function') renderGalTiles('');
+  });
 
   /* Auto-detect sticky header height so gallery popup clears the nav */
   (function detectHeader(){
