@@ -83,7 +83,7 @@
             "subheading": "Your Vision, Our Expertise. ",
             "title": "Make Flowers You’ll Love With Guidance You Can Trust.",
             "heading_font_size": "heading-x-large",
-            "text": "<p>Wedding flowers shouldn’t be confusing or expensive — and you shouldn’t have to figure it all out by yourself.  We give you a custom DIY floral plan, easy-to-follow flower recipes, and the exact number of flowers you need to bring your arrangements to life. No guesswork. No wasted money. Just clear guidance and gorgeous results. </p><p>DIY with confidence, with support from real floral designers.</p>",
+            "text": "<p>Wedding flowers shouldn’t be confusing or expensive and <em><strong>you shouldn’t have to figure it all out by yourself.</strong></em> &nbsp;We give you a custom DIY floral plan, easy-to-follow flower recipes, and the exact number of flowers you need to bring your arrangements to life. No guesswork. No wasted money. Just clear guidance and gorgeous results.&nbsp;</p><p>DIY with confidence, with support from real floral designers.</p>",
             "text_font_size": "body-medium",
             "button_text": "",
             "button_url": "",
@@ -157,7 +157,7 @@
         "text_AQpC8j": {
           "type": "text",
           "settings": {
-            "text": "<p>Tell us your vision. We’ll design your plan.<br/>We build a custom flower package based on your style, colors, and budget — and show you exactly what to order and how to arrange it.<br/><strong>Get guidance.  Feel confident.  Save money.</strong></p>",
+            "text": "<p>Tell us your vision. We’ll design your plan.<br/>We build a custom flower package based on your style, colors, and budget and show you exactly what to order and how to arrange it.</p><h4><br/><strong>Get guidance. &nbsp;Feel confident. &nbsp;Save money.</strong></h4>",
             "text_font_size": "body-medium",
             "padding_bottom": 16
           }
@@ -188,7 +188,7 @@
             "image_shape": "normal",
             "title": "Free DIY Wedding Flower Quote",
             "heading_font_size": "heading-medium",
-            "text": "<p>Tell us what you’re making, and we’ll design a custom flower package based on your colors, style, and budget — so you know exactly what to order for your wedding.<br/><br/><strong>You’ll get:</strong></p><ul><li>Easy-to-follow flower recipes for each arrangement</li><li>Exact stem counts based on your designs and budget</li><li>One-click checkout with everything you need</li><li>One free design revision included</li><li>Wholesale blooms shipped fresh to your door </li></ul>",
+            "text": "<p>Tell us what you’re making, and we’ll design a custom flower package based on your colors, style, and budget so you know exactly what to order for your wedding.<br/><br/><strong>You’ll get:</strong></p><ul><li>Easy-to-follow flower recipes for each arrangement</li><li>Exact stem counts based on your designs and budget</li><li>One-click checkout with everything you need</li><li>One free design revision included</li><li>Access to our interactive DIY Flower Planner when you order</li><li>Wholesale blooms shipped fresh to your door&nbsp;</li></ul>",
             "text_font_size": "body-small",
             "button_text": "Get My Custom Quote",
             "button_url": "shopify://pages/free-quote",
@@ -209,7 +209,7 @@
             "image_shape": "normal",
             "title": "Custom DIY Floral Consultation",
             "heading_font_size": "heading-medium",
-            "text": "<p>Get expert help from a professional floral designer — one-on-one.  During your 30-minute consultation, we’ll design your full floral plan based on your exact style, colors, inspiration photos, and budget. It’s your chance to ask every question you have and get clear, confident answers from someone who knows wedding flowers inside and out.<br/><br/><strong>You’ll get:</strong></p><ul><li>Speak directly with a floral expert</li><li>One quote with custom recipes & flower selections</li><li> Easy checkout with everything you need</li><li>Three design revisions</li><li>Fresh wholesale blooms shipped to your door </li></ul>",
+            "text": "<p>Get expert help from a professional floral designer, one-on-one. &nbsp;During your 30-minute consultation, we’ll design your full floral plan based on your exact style, colors, inspiration photos, and budget. It’s your chance to ask every question you have and get clear, confident answers from someone who knows wedding flowers inside and out.<br/><br/><strong>You’ll get:</strong></p><ul><li>Speak directly with a floral expert</li><li>Instant access to our interactive DIY Flower Planner</li><li>One quote with custom recipes & flower selections</li><li>&nbsp;Easy checkout with everything you need</li><li>Three design revisions</li><li>Fresh wholesale blooms shipped to your door&nbsp;</li></ul>",
             "text_font_size": "body-small",
             "button_text": "Book my Consultation",
             "button_url": "shopify://products/diy-flower-consultation",

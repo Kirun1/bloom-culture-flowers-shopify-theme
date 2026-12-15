@@ -51,6 +51,45 @@
         "padding_bottom": 25
       }
     },
+    "section_rich_text_UJRT6d": {
+      "type": "section-rich-text",
+      "blocks": {
+        "heading_qMYtgz": {
+          "type": "heading",
+          "settings": {
+            "title": "Love the palette but not sure how much to order?",
+            "heading_font_size": "heading-small",
+            "padding_bottom": 16,
+            "heading_tag": "automatic"
+          }
+        },
+        "buttons_dhawY9": {
+          "type": "buttons",
+          "settings": {
+            "button_text": "Find the right package size →",
+            "button_url": "shopify://pages/find-your-collection",
+            "button_type": "btn--primary",
+            "button_size": "btn--small",
+            "button_style": "btn--solid",
+            "show_arrow": false,
+            "padding_bottom": 16
+          }
+        }
+      },
+      "block_order": [
+        "heading_qMYtgz",
+        "buttons_dhawY9"
+      ],
+      "name": "Rich text",
+      "settings": {
+        "align_text": "text-center",
+        "width": "wrapper",
+        "color_scheme": "",
+        "overlay_type": "disabled",
+        "padding_top": 0,
+        "padding_bottom": 40
+      }
+    },
     "section_custom_content_FtFGVU": {
       "type": "section-custom-content",
       "blocks": {
@@ -347,6 +386,10 @@
       "settings": {
         "show_title": true,
         "show_description": true,
+        "show_button": false,
+        "button_label": "Shop Now",
+        "button_link": "",
+        "button_style": "btn--primary",
         "flex_align": "align--middle-center",
         "color_scheme": "",
         "show_text_background": false,
@@ -363,6 +406,7 @@
   "order": [
     "section_rich_text_iAVBja",
     "main",
+    "section_rich_text_UJRT6d",
     "section_custom_content_FtFGVU",
     "section_divider_3UYtyH",
     "blocks_9g6kjp",

@@ -94,18 +94,18 @@
     "section_columns_iBkHdc": {
       "type": "section-columns",
       "blocks": {
-        "image_4NrTEe": {
+        "image_MjRfQH": {
           "type": "image",
           "settings": {
-            "image": "shopify://shop_images/IMG_5261_101c6581-1e50-44ea-83cb-bca1c7982c31.jpg",
+            "image": "shopify://shop_images/iPad_with_quote_builder_2.jpg",
             "image_width": 100,
             "image_shape": "normal",
-            "title": "DIY Flower Kits",
+            "title": "Build Your Own Package",
             "heading_font_size": "heading-small",
-            "text": "<p><strong>DIY made simple — even if you’ve never touched flowers before.<br/></strong>Browse our ready-to-go flower kits designed to make DIY easy, beautiful, and budget-friendly. Each kit includes the flowers, recipes, and guidance you need to create professional-quality arrangements at home. </p>",
+            "text": "<p><strong>Build it. Price it. Order it. All in one place.<br/></strong>Choose what you need, from bouquets to centerpieces, then pick your colors and flowers. The builder counts the stems and shows your total as you go. When it looks right, order it right there and your flowers ship straight to your door.<br/></p>",
             "text_font_size": "body-medium",
-            "button_text": "Shop DIY Collections",
-            "button_url": "shopify://collections/diy-collections",
+            "button_text": "Build My Package",
+            "button_url": "shopify://pages/diy-quote-builder",
             "button_type": "btn--primary",
             "button_size": "",
             "button_style": "btn--solid",
@@ -136,6 +136,27 @@
             "heading_tag": "automatic"
           }
         },
+        "image_4NrTEe": {
+          "type": "image",
+          "settings": {
+            "image": "shopify://shop_images/IMG_5261_101c6581-1e50-44ea-83cb-bca1c7982c31.jpg",
+            "image_width": 100,
+            "image_shape": "normal",
+            "title": "DIY Flower Kits",
+            "heading_font_size": "heading-small",
+            "text": "<p><strong>DIY made simple — even if you’ve never touched flowers before.<br/></strong>Browse our ready-to-go flower kits designed to make DIY easy, beautiful, and budget-friendly. Each kit includes the flowers, recipes, and guidance you need to create professional-quality arrangements at home. </p>",
+            "text_font_size": "body-medium",
+            "button_text": "Shop DIY Collections",
+            "button_url": "shopify://collections/diy-collections",
+            "button_type": "btn--primary",
+            "button_size": "",
+            "button_style": "btn--solid",
+            "show_arrow": false,
+            "image_aspect_ratio": 1,
+            "mobile_image_aspect_ratio": 1,
+            "heading_tag": "automatic"
+          }
+        },
         "image_kWgQan": {
           "type": "image",
           "settings": {
@@ -148,27 +169,6 @@
             "text_font_size": "body-medium",
             "button_text": "Create My Custom Plan ",
             "button_url": "https://bloomcultureflowers.com/pages/custom-floral-design",
-            "button_type": "btn--primary",
-            "button_size": "",
-            "button_style": "btn--solid",
-            "show_arrow": false,
-            "image_aspect_ratio": 1,
-            "mobile_image_aspect_ratio": 1,
-            "heading_tag": "automatic"
-          }
-        },
-        "image_MjRfQH": {
-          "type": "image",
-          "settings": {
-            "image": "shopify://shop_images/BloomCultureGoDaddy_004.webp",
-            "image_width": 100,
-            "image_shape": "normal",
-            "title": "Floral Education",
-            "heading_font_size": "heading-small",
-            "text": "<p><strong>Grow your skills with pro-level online courses.<br/></strong>Learn pricing, mechanics, recipes, and the business side of flowers. Whether you're a budding florist or creative looking to expand your skills, our courses give you the tools to level up.<br/></p>",
-            "text_font_size": "body-medium",
-            "button_text": "View Courses",
-            "button_url": "shopify://pages/the-budding-florist",
             "button_type": "btn--primary",
             "button_size": "",
             "button_style": "btn--solid",
@@ -222,10 +222,10 @@
         }
       },
       "block_order": [
-        "image_4NrTEe",
-        "image_bAFd3b",
-        "image_kWgQan",
         "image_MjRfQH",
+        "image_bAFd3b",
+        "image_4NrTEe",
+        "image_kWgQan",
         "image_XemV4h",
         "image_pLVrPT"
       ],

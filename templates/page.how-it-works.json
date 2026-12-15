@@ -24,7 +24,7 @@
         "text_RDAbhn": {
           "type": "text",
           "settings": {
-            "text": "<p>DIY wedding flowers don’t have to feel overwhelming. With Bloom Culture, you get premium wholesale flowers, easy-to-follow recipes, and step-by-step guidance from real floral designers, so you can create stunning wedding flowers without stress, confusion, or overspending.</p>",
+            "text": "<p>DIY wedding flowers, without the overwhelm. We deliver premium wholesale blooms with easy recipes and step-by-step guidance from real florists, so you can create your wedding flowers with confidence. <br/><strong>Here's how it works.</strong></p>",
             "text_font_size": "body-medium",
             "padding_bottom": 8
           }
@@ -81,15 +81,15 @@
           "type": "heading",
           "settings": {
             "title": "Your DIY Floral Process, Made Simple.",
-            "heading_font_size": "heading-large",
-            "padding_bottom": 16,
+            "heading_font_size": "heading-medium",
+            "padding_bottom": 0,
             "heading_tag": "automatic"
           }
         },
         "template--20102024659251__80fd09a0-2bff-4dd2-b89a-ddedc964246d-text-1": {
           "type": "text",
           "settings": {
-            "text": "<p>Whether you're designing one bouquet or a full wedding, our five-step process walks you through exactly what to order, when your flowers arrive, and how to arrange everything beautifully. No guesswork, just clarity and confidence from start to finish.</p>",
+            "text": "",
             "text_font_size": "body-medium",
             "padding_bottom": 16
           }
@@ -118,7 +118,7 @@
             "subheading": "STEP 1",
             "title": "Pick Your Flower Kit",
             "heading_font_size": "heading-large",
-            "text": "<p>Choose from our DIY flower kits, each designed around trending color palettes, reliable recipes, and professional flower selections. Each kit includes the exact flowers and recipes you need — no guesswork required.</p><ul><li>Color palettes thoughtfully selected by our floral designers</li><li>Easy-to-follow recipes included with each collection</li><li>Consistent quality + seasonal availability</li><li>Free DIY Planner and Tutorials </li><li>Love a vibe but want tweaks? Customize anytime with our custom design options</li></ul>",
+            "text": "<p>Start with a curated DIY flower kit, designed by our florists around a trending palette, with easy recipes and all the stems included. Love a look but want to adjust it? <br/>Customize any kit with à la carte options.<br/></p>",
             "text_font_size": "body-medium",
             "button_text": "",
             "button_url": "",
@@ -540,7 +540,7 @@
         "description": "*or FREE with any purchase",
         "text_font_size": "body-small",
         "enable_quick_add": true,
-        "color_product_bg": "#F5F2EC",
+        "color_product_bg": "#f5f2ec",
         "color_product_text": "#212121",
         "width": "wrapper--full",
         "height": "screen-height-three-quarters",

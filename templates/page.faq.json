@@ -179,14 +179,21 @@
           "type": "accordion",
           "settings": {
             "title": "How does the Bloom Culture DIY process work?",
-            "content": "<ol><li><a href=\"/collections/diy-collections\" title=\"DIY Collections\">Pick your flower collection</a> in the color palette you like</li><li>Select the package size that works best for your event. We provide an outline of exactly how much you can expect to make with each package as a guide.</li><li>Check out and select your shipping date</li><li>You will be emailed recipes for the specific arrangements you selected along with our full length 55-page DIY Flower guide.</li><li>You will gain access to our extended database of DIY flower tutorials. </li><li>Your blooms will arrive a few days before your wedding and you will follow our DIY guide and tutorials to make your own wedding flowers!</li></ol><p>Don’t see a collection that looks perfect to you or want to create something custom? You can also order a <a href=\"/pages/custom-floral-design\" title=\"Custom Floral Design\">custom flower design</a> and we will work through the process one on one with you! </p>"
+            "content": "<ol><li><strong>Choose how you want to shop.</strong> Pick a <a href=\"https://bloomcultureflowers.com/collections/diy-collections\" target=\"_blank\" title=\"https://bloomcultureflowers.com/collections/diy-collections\">ready-made flower kit</a> in a palette you love, build your own package from scratch with our Build Your Own Package tool, or shop individual flowers and greenery à la carte.</li><li><strong>Pick your size.</strong> Every collection comes in five sizes, and we show you exactly what each one makes. Not sure which fits? Our collection matcher will point you in the right direction in about a minute.</li><li><strong>Check out and choose your shipping date.</strong> Your flowers arrive a few days before your wedding, timed so they are at their best on the day.</li><li><strong>Get instant access to your </strong><a href=\"https://bloomcultureflowers.com/pages/diy-wedding-flowers-planner\" target=\"_blank\" title=\"https://bloomcultureflowers.com/pages/diy-wedding-flowers-planner\"><strong>DIY Planner</strong></a><strong>.</strong> This is where everything lives: recipes for every arrangement you ordered, your flower timeline, supplies checklist, mood board, budget tracker, and step-by-step video tutorials.</li><li><strong>Unbox, prep, and create.</strong> Your planner walks you through hydrating your blooms and building every piece, one step at a time.</li></ol><p>Want something <a href=\"https://bloomcultureflowers.com/pages/custom-floral-design\" target=\"_blank\" title=\"https://bloomcultureflowers.com/pages/custom-floral-design\">fully custom?</a> Request a free custom quote and we will design it with you, or book a one-on-one consultation.</p>"
           }
         },
         "5067e5e3-c58e-4dfc-b7c7-627b943f2c5a": {
           "type": "accordion",
           "settings": {
-            "title": "What’s the difference between the Guide Preview & the Full DIY Guide?",
-            "content": "<p><a href=\"/pages/diy-wedding-flowers-guide\" title=\"DIY Wedding Flowers Guide\">The Guide preview</a> is just a glimpse of the full 55-page DIY Guide to give you a preview of what to expect with our guided approach to DIY. The Full length version is our step by step in depth process of DIY Wedding flowers. </p>"
+            "title": "What is the DIY Planner?",
+            "content": "<p>Your <a href=\"https://bloomcultureflowers.com/pages/diy-wedding-flowers-planner\" target=\"_blank\" title=\"https://bloomcultureflowers.com/pages/diy-wedding-flowers-planner\">planner</a> is an interactive, step-by-step system that takes you from your first color palette through the morning of your wedding. It holds your mood board, color palette, flower timeline, supplies checklist, budget tracker, and video tutorials for every arrangement. It saves as you go, so you can plan in five-minute pockets or one productive afternoon, and it lives online rather than as a document you have to keep track of.</p>"
+          }
+        },
+        "accordion_GVPjCy": {
+          "type": "accordion",
+          "settings": {
+            "title": "How do I get the planner?",
+            "content": "<p>It comes free with any qualifying flower order, or you can purchase it on its own. Want to see inside first? <a href=\"https://bloomculture.myflodesk.com/planner-preview\" target=\"_blank\" title=\"https://bloomculture.myflodesk.com/planner-preview\">Try the free preview.</a></p>"
           }
         },
         "template--20312964825395__540f437e-ff7a-42d8-88f8-0c7188787370-accordion-2": {
@@ -228,7 +235,7 @@
           "type": "accordion",
           "settings": {
             "title": "Can I add flowers to a package?",
-            "content": "<p>Not yet! We are currently working on an a la carte option for you to be able to add to your package. In the meantime, our <a href=\"/pages/custom-floral-design\" title=\"Custom Floral Design\">custom options</a> are perfect if you're looking to enhance one of our existing collections.</p>"
+            "content": "<p>Yes! <a href=\"https://bloomcultureflowers.com/pages/all-flowers\" target=\"_blank\" title=\"https://bloomcultureflowers.com/pages/all-flowers\">Shop our individual flowers and greenery</a> and add whatever you like to your order alongside a collection. Want more baby's breath, a few extra bunches for the tables, or a bloom you did not see in the kit? Add it right to your cart.</p><p>If you would rather build the whole thing yourself, our <a href=\"https://bloomcultureflowers.com/pages/diy-quote-builder\" target=\"_blank\" title=\"https://bloomcultureflowers.com/pages/diy-quote-builder\">Build Your Own Package</a> tool lets you choose your arrangements and blooms and see your price come together in real time. And if you want a hand shaping something specific, request a free custom quote and we will design it with you.</p>"
           }
         },
         "69059d65-538f-4870-8691-b82340f27696": {
@@ -249,7 +256,7 @@
           "type": "accordion",
           "settings": {
             "title": "Do you have an order minimum?",
-            "content": "<p>Yes we have an order minimum of $450 (not including shipping & taxes). </p>"
+            "content": "<p>Yes we have an order minimum of $350 (not including taxes). </p>"
           }
         },
         "template--20312964825395__540f437e-ff7a-42d8-88f8-0c7188787370-header-2": {
@@ -262,7 +269,7 @@
           "type": "accordion",
           "settings": {
             "title": "How do I care for the product/flowers?",
-            "content": "<p>Please follow the care instructions, provided in the full length DIY GUIDE, for all of our items to maintain their quality and extend their lifespan. The DIY Guide is 55 pages of DIY floral information to help you with your timeline, flower care and handling, supplies, tutorials and more. Following our guide will help you maintain the quality of the products and make sure that you extend the life of your flowers!</p>"
+            "content": "<p>Everything you need is in the <a href=\"https://bloomcultureflowers.com/pages/diy-wedding-flowers-planner\" target=\"_blank\" title=\"https://bloomcultureflowers.com/pages/diy-wedding-flowers-planner\">DIY Planner</a>. It walks you through unboxing, trimming, and hydrating your blooms the moment they arrive, then keeps you on a timeline through the wedding day so your flowers are at their best when it matters.</p><p>The planner covers flower care and handling, your prep timeline, the supplies you will need, and video tutorials for every arrangement. Following it is the single best thing you can do to keep your flowers looking beautiful and lasting through your day.</p>"
           }
         },
         "3fbd2720-4a0b-4307-ae09-497bf1307f72": {
@@ -276,14 +283,14 @@
           "type": "accordion",
           "settings": {
             "title": "What tools will I need and where do I get them?",
-            "content": "<p>Being a Bloom Culture client, you’ll have access to our thorough list of supplies with links to affiliate companies that have the lowest prices (found in our DIY guide). A specific supplies list will be sent to you along with your recipes after you purchase your flowers or have a design consultation. </p>"
+            "content": "<p>Every recipe you receive lists its own suggested supplies, right alongside the flowers, so you know exactly what each piece needs. A bridal bouquet calls for tape, stem wrap, pins, and ribbon. An arbor arrangement calls for floral foam, a cage holder, and zip ties. Each recipe also links to the tutorial for that arrangement.</p><p>Your <a href=\"https://bloomcultureflowers.com/pages/diy-wedding-flowers-planner\" target=\"_blank\" title=\"https://bloomcultureflowers.com/pages/diy-wedding-flowers-planner\">DIY Planner Module 3</a> pulls it all together into one supplies checklist, with links to where we buy ours so you are not hunting around or overpaying. You have access as soon as you order, so you can gather everything well before your flowers arrive.</p><p>Supplies are not included with your flowers, so plan to pick them up separately. Most are simple: clippers, buckets, tape, ribbon, and a few basics depending on what you are making. </p>"
           }
         },
         "ebee1d33-ad11-47e8-8c3c-ce0c7eb5a717": {
           "type": "accordion",
           "settings": {
             "title": "What do I do with the flowers once they arrive?",
-            "content": "<p>You will need to process and hydrate the flowers <strong>immediately </strong>upon receipt. Read Chapter 5 in our DIY guide - it has all the info on what you’ll need to read <strong>BEFORE</strong> they arrive. Don’t skimp on the prep work. It will make everything run smoothly and cut stress levels way down. We ain’t got time for stress or drama, oooo new word? Strama (sounds a little too ICU to me, no?)</p>"
+            "content": "<p>Process and hydrate them right away. Your <a href=\"https://bloomcultureflowers.com/pages/diy-wedding-flowers-planner\" target=\"_blank\" title=\"https://bloomcultureflowers.com/pages/diy-wedding-flowers-planner\">DIY Planner Module 4</a> walks you through exactly how, step by step, and we recommend reading through that section before your flowers land so you are ready when the box shows up.</p><p>Do not skimp on the prep. It is the difference between a smooth afternoon and a stressful one.</p><p>We ain’t got time for stress or drama, oooo new word? Strama (sounds a little too ICU to me, no?)</p>"
           }
         },
         "e7a588af-2560-49f0-bf8f-c46eb7ea7852": {
@@ -310,7 +317,7 @@
           "type": "accordion",
           "settings": {
             "title": "How will Bloom Culture save me money?",
-            "content": "<ul><li>We draw on our 10+ years of experience and connections in the floral industry to give you access to amazing wholesale flowers AND prices that you can only access as a Bloom Culture bride.</li><li>You can expect to save 60% or more with DIY compared to using a traditional florist (which is HUGE!). By working with Bloom Culture we only order what you need. DIY brides, on average, spend 15% more on flowers than necessary because they don't know what combinations of flowers to order or how many to order (side note: bulk flowers are not always cheaper like you'd expect, rude!).</li><li>Our experience and knowledge of flowers and their optimal seasons and pricing allow us to make the best recommendations for your flowers to be the most cost efficient for your wedding. In short, we know what’s in season, what flowers cost, and how to get the look you want at a price that fits your budget. We’ll hook you up. (Mic Drop).</li></ul>"
+            "content": "<p>We draw on 15+ years of experience and industry connections to get you wholesale flowers at prices you cannot access on your own. Most couples save 60% or more compared to a traditional florist.</p><p>We also make sure you only order what you need. DIY couples spend an average of 15% more than necessary, usually because they do not know which flower combinations work or how many stems it takes (and bulk is not always cheaper, rude). We know what is in season, what it costs, and how to get the look you want at a price that fits.</p>"
           }
         },
         "de12287b-39b1-4439-871c-c49e8820da47": {
@@ -324,7 +331,7 @@
           "type": "accordion",
           "settings": {
             "title": "How much should I expect to spend on flowers?",
-            "content": "<p>Our couples usually spend between $450 and $3000 on their flowers ($450 being our minimum) but we can help you work within whatever budget you want to spend. No idea on your budget? That’s fine too. We have created a <a href=\"/pages/budget-estimator\" title=\"Budget Estimator\">DIY Budget Estimator</a> for you to figure out what you’re comfortable spending! </p>"
+            "content": "<p>Most couples spend between $350 and $2,500, with $350 being our order minimum. Wherever you land, we can work within it.</p><p>Not sure what to budget? Try our <a href=\"/pages/budget-estimator\" title=\"Budget Estimator\">DIY Budget Estimator</a> for a ballpark, or use our <a href=\"https://bloomcultureflowers.com/pages/find-your-collection\" target=\"_blank\" title=\"https://bloomcultureflowers.com/pages/find-your-collection\">collection matche</a>r to find the package size that fits your day. If you want an exact number, <a href=\"https://bloomcultureflowers.com/pages/diy-quote-builder\" target=\"_blank\" title=\"https://bloomcultureflowers.com/pages/diy-quote-builder\">build your own package</a> and watch your total come together in real time.</p>"
           }
         },
         "b2c75f48-22c2-483b-8ca7-7cf663d214dd": {
@@ -351,7 +358,7 @@
           "type": "accordion",
           "settings": {
             "title": "Do you offer free shipping?",
-            "content": "<p>YES! All of our <a href=\"/collections/diy-collections\" title=\"DIY Collections\">pre-curated collections</a> and packages ship for free! 💃 <a href=\"/pages/custom-floral-design\" title=\"Custom Floral Design\">Custom design orders</a>, however, will include a shipping charge based on your destination address.</p>"
+            "content": "<p>Yes! Every order ships free, collections, custom designs, and à la carte flowers alike. No thresholds, no exceptions.</p>"
           }
         },
         "aada9e50-1ba8-482f-b7fb-48c6d62d03b2": {
@@ -379,7 +386,7 @@
           "type": "accordion",
           "settings": {
             "title": "How do I get the flowers and how will I keep them alive?",
-            "content": "<ul><li>We ship all of our flowers FedEx Priority overnight. </li><li>They will need some TLC once they arrive. <a href=\"https://www.instagram.com/tv/BwIe3GbhkfY/?igshid=MTc4MmM1YmI2Ng%3D%3D\" target=\"_blank\" title=\"https://www.instagram.com/tv/BwIe3GbhkfY/?igshid=MTc4MmM1YmI2Ng%3D%3D\">Check out our “Getting Started” tutorial</a> and you will need to reference Chapter 5 in the DIY Guide when you purchase your flowers or after a custom design consultation to get you prepared for all the pretty!</li><li><em>I know what you're going to say…  don't I need a cooler?</em> Nope! You want your flowers to open up. To aid in the process we suggest reading some light Brené Brown to them, or playing her TED talk on repeat. I read that sh*t once and couldn’t stop opening up to strangers! JK, room temp water in a cool room (but not too cool, between 68-72 is ideal).</li></ul>"
+            "content": "<p>We ship everything FedEx Priority Overnight, timed to arrive a few days before your wedding.</p><p>They will need some TLC when they land. <a href=\"https://www.instagram.com/tv/BwIe3GbhkfY/?igshid=MTc4MmM1YmI2Ng%3D%3D\" target=\"_blank\" title=\"https://www.instagram.com/tv/BwIe3GbhkfY/?igshid=MTc4MmM1YmI2Ng%3D%3D\">Check out our “Getting Started” tutorial </a>and the DIY Planner Module 4 walks you through processing and hydrating them. We recommend reading that section before the box shows up so you are ready.</p><p>I know what you are going to ask. <em><strong>Don't I need a cooler?</strong></em><strong> Nope.</strong> You want your flowers to open up. To aid the process we suggest reading them some light Brené Brown, or playing her TED talk on repeat. Kidding. Room temp water in a cool room does it, somewhere between 68 and 72 degrees is ideal.</p>"
           }
         },
         "ed9e3b1c-4518-4566-845c-d50949ba5473": {
@@ -400,7 +407,7 @@
           "type": "accordion",
           "settings": {
             "title": "Why can’t I just have the flowers delivered the day before my wedding/event?",
-            "content": "<p>Because the flowers do not arrive arranging-ready. Meaning the flowers need to be processed (via chapter 5 in the DIY Guide), time to hydrate & open up/bloom, on top of the time needed to actually arrange/put together the flowers. </p>"
+            "content": "<p>Because flowers do not arrive arranging-ready. They need to be processed first, then given time to hydrate and open up, and then you need time to actually build your arrangements. Your DIY Planner walks you through all of it and gives you a timeline that works backward from your wedding day.</p><p>Arriving a few days early is what makes your flowers look their best on the day.</p>"
           }
         },
         "2a039f7a-fabf-45c9-89fc-c67192bfccee": {
@@ -414,6 +421,20 @@
           "type": "header",
           "settings": {
             "title": "Problems and Issues"
+          }
+        },
+        "accordion_kTdW9m": {
+          "type": "accordion",
+          "settings": {
+            "title": "What if a flower isn't available?",
+            "content": "<p>Flowers are seasonal, so occasionally a variety isn't available or doesn't meet our quality standard on the day your order ships. When that happens, we swap in a flower of equal or greater value in the same color and style, and we tell you in your shipping email.</p>"
+          }
+        },
+        "accordion_yxm6Fi": {
+          "type": "accordion",
+          "settings": {
+            "title": "What if something is missing from my order?",
+            "content": "<p>Unbox and check your order against your packing list as soon as it arrives. Let us know in writing within 24 hours, and we'll make it right.</p>"
           }
         },
         "2199081d-480d-48ee-8fa6-0c576ed91ef5": {
@@ -441,7 +462,14 @@
           "type": "accordion",
           "settings": {
             "title": "Can I cancel my order?",
-            "content": "<p>Absolutely! We understand that circumstances can change. If you need to cancel your order, please reach out to our customer support team at least 30 days before the event. They will assist you in the cancellation process and provide further guidance. Please note that depending on the status of your order, there may be certain restrictions or fees associated with cancellations. We strive to accommodate your needs to the best of our ability. Contact our support team for prompt assistance with order cancellations or any related inquiries.</p>"
+            "content": "<p>Absolutely! We understand that circumstances can change. If you need to cancel your order, please reach out to our customer support team at least 45 days before the event. They will assist you in the cancellation process and provide further guidance. Please note that depending on the status of your order, there may be certain restrictions or fees associated with cancellations. We strive to accommodate your needs to the best of our ability. Contact our support team for prompt assistance with order cancellations or any related inquiries.</p>"
+          }
+        },
+        "accordion_DXgnGj": {
+          "type": "accordion",
+          "settings": {
+            "title": "How stressful is it?",
+            "content": "<p>Honestly? About as stressful as you make it.</p><p>We will be straight with you, because we would rather you go in clear-eyed than surprised. The flowers themselves are not the hard part. We ship them ready, with recipes for every arrangement and step-by-step video tutorials for how to build them. The work is real, but it is not complicated.</p><p>What determines your experience is preparation. Couples who follow the timeline, gather their supplies ahead of time, watch the tutorials before the flowers arrive, and give themselves the full window we recommend consistently tell us it was one of their favorite parts of the wedding. Couples who put it off until the night before, or try to do all of it alone, feel it.</p><p>So the honest answer is this: if you are someone who tends to run anxious, DIY flowers will find that in you. If you prepare, use your planner, follow the instructions, and bring a few people in to help, it feels less like a task and more like an afternoon you will remember.</p><p>You are not doing it without support. Your planner keeps you on track from the day you order through the morning of, and we are here if you get stuck.</p>"
           }
         },
         "b7d3ac26-08bf-4f95-846a-3ba87278ed08": {
@@ -466,7 +494,7 @@
         "ff5b635a-e7aa-4ece-bd11-13387614577f": {
           "type": "text",
           "settings": {
-            "text": "<p>We’re always here to help you with any questions or concerns you may have. You can reach our customer service team through the following channels:</p><ul><li><strong>Email: </strong>Send us an email at hello@bloomcultureflowers and we’ll get back to you within 24 hours. <em>If you have an order issue please use URGENT + Order Number in the subject line.</em></li><li><strong>Live Chat:</strong> Chat with one of our representatives in real-time by clicking on the chat icon located on the bottom right corner of our website.</li></ul><p>No matter which method you choose, we’re committed to providing you with the best possible customer service experience.</p>"
+            "text": "<p>We’re always here to help you with any questions or concerns you may have. You can reach our customer service team through the following channels:</p><ul><li><strong>Email: </strong>Send us an email at hello@bloomcultureflowers.com and we’ll get back to you within 24 hours. <em>If you have an order issue please use URGENT + Order Number in the subject line.</em></li><li><strong>Live Chat:</strong> Chat with one of our representatives in real-time by clicking on the chat icon located on the bottom right corner of our website.</li></ul><p>No matter which method you choose, we’re committed to providing you with the best possible customer service experience.</p>"
           }
         }
       },
@@ -474,6 +502,7 @@
         "template--20312964825395__540f437e-ff7a-42d8-88f8-0c7188787370-header-1",
         "template--20312964825395__540f437e-ff7a-42d8-88f8-0c7188787370-accordion-1",
         "5067e5e3-c58e-4dfc-b7c7-627b943f2c5a",
+        "accordion_GVPjCy",
         "template--20312964825395__540f437e-ff7a-42d8-88f8-0c7188787370-accordion-2",
         "d595d653-c1b6-411d-b401-1980485ea68c",
         "7d8f1409-ca27-4122-85fc-8bae848679d7",
@@ -507,10 +536,13 @@
         "b9c1a2d2-19a8-47a4-9156-9f13cc12380d",
         "2a039f7a-fabf-45c9-89fc-c67192bfccee",
         "81470e9b-b85b-4872-8560-af734d287ca2",
+        "accordion_kTdW9m",
+        "accordion_yxm6Fi",
         "2199081d-480d-48ee-8fa6-0c576ed91ef5",
         "32781179-1528-4948-a086-dafa38d48c3f",
         "e9d94ca0-15cb-4afa-a73e-e8893f64e0c0",
         "c2da74b4-293c-4db5-adc6-86a3f3984470",
+        "accordion_DXgnGj",
         "b7d3ac26-08bf-4f95-846a-3ba87278ed08",
         "0e39d03c-bce9-4bbf-8453-320609e2e412",
         "45ee2152-da8b-49cd-868a-6686353a8eb0",

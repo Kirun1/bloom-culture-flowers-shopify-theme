@@ -23,23 +23,23 @@
             "section_height_mobile": 60,
             "content_width": 800,
             "text_alignment": "center",
-            "overlay_opacity": 0.6,
-            "subheading": "",
-            "heading": "Stress-Free Flowers for Your Big Day.",
-            "text": "Everything you need to DIY like a pro, without the overwhelm.",
+            "overlay_opacity": 0.7,
+            "subheading": "DIY wedding flowers for 60% less than a florist",
+            "heading": "Made by florists, for DIY couples.",
+            "text": "The easiest way to plan, order, and arrange your own wedding flowers, shipped to your door.",
             "text_color": "#f7f6f0",
             "subheading_font": "montserrat_n6",
             "subheading_size": 14,
             "heading_font": "cabin_n5",
             "heading_size": 50,
             "body_size": 21,
-            "btn_1_label": "Shop DIY Flowers",
-            "btn_1_link": "shopify://collections/diy-collections",
-            "btn_1_bg": "#3a4d39",
+            "btn_1_label": "Build Your Own",
+            "btn_1_link": "shopify://pages/diy-quote-builder",
+            "btn_1_bg": "#AA2138",
             "btn_1_text": "#ffffff",
-            "btn_1_border": "#3a4d39",
-            "btn_2_label": "Explore Custom",
-            "btn_2_link": "shopify://pages/custom-floral-design",
+            "btn_1_border": "#AA2138",
+            "btn_2_label": "Shop DIY Kits",
+            "btn_2_link": "shopify://collections/diy-collections",
             "btn_2_bg": "#f7f6f0",
             "btn_2_text": "#131f15",
             "btn_2_border": "#ffffff",
@@ -187,7 +187,7 @@
         "text_Am8atE": {
           "type": "text",
           "settings": {
-            "text": "<p>60% off Retail ✦ No Wilted Flowers ✦ No Stress ✦ No Suprises ✦ Just Beautiful Blooms ✦</p>",
+            "text": "<p>60% off Retail ✦ Fresh Wholesale Flowers ✦ No Stress ✦ No Surprises ✦ Just Beautiful Blooms ✦</p>",
             "text_font_size": "body-x-large",
             "color": "rgba(0,0,0,0)",
             "target_device_enabled": false,
@@ -212,107 +212,57 @@
         "padding_bottom": 10
       }
     },
-    "section_rich_text_DNCdkx": {
-      "type": "section-rich-text",
+    "section_products_image_6xDAXA": {
+      "type": "section-products-image",
       "blocks": {
-        "heading_nYYagJ": {
-          "type": "heading",
+        "products_WCU9TE": {
+          "type": "products",
           "settings": {
-            "title": "How it Works",
-            "heading_font_size": "heading-large",
-            "padding_bottom": 16,
-            "heading_tag": "automatic"
+            "product_list": [
+              "carnations-burgundy-vesubio",
+              "rose-toffee",
+              "spray-rose-red",
+              "amaranthus-hanging-green"
+            ],
+            "layout_mobile": "1"
           }
         },
-        "text_YyWxcr": {
-          "type": "text",
+        "image_n4Qwpj": {
+          "type": "image",
           "settings": {
-            "text": "<p>From choosing your flowers to arranging them like a pro — our simple three-step process makes DIY wedding flowers stress-free and fun.</p>",
+            "image": "shopify://shop_images/DIY_Delphinium_Flowers.webp",
+            "mobile_height": "screen-height-one-half--mobile",
+            "title": "Shop Popular Flowers",
+            "heading_font_size": "heading-x-large",
+            "text": "<p>Shop individual flower varieties including roses, delphinium, carnations, eucalyptus, baby's breath and more.</p>",
             "text_font_size": "body-medium",
-            "padding_bottom": 16
-          }
-        },
-        "buttons_LVenXj": {
-          "type": "buttons",
-          "settings": {
-            "button_text": "Learn more",
-            "button_url": "shopify://pages/how-it-works",
+            "flex_align": "align--middle-center",
+            "overlay_type": "disabled",
+            "link_text": "Shop All Flowers",
+            "link": "shopify://pages/all-flowers",
             "button_type": "btn--primary",
-            "button_size": "",
+            "button_size": "btn--large",
             "button_style": "btn--solid",
             "show_arrow": false,
-            "padding_bottom": 16
+            "show_text_background": false,
+            "bg_color": "",
+            "color": "",
+            "heading_tag": "automatic"
           }
         }
       },
       "block_order": [
-        "heading_nYYagJ",
-        "text_YyWxcr",
-        "buttons_LVenXj"
+        "products_WCU9TE",
+        "image_n4Qwpj"
       ],
-      "name": "Rich text",
+      "name": "Products with image",
       "settings": {
-        "align_text": "text-center",
-        "width": "wrapper--narrow",
-        "color_scheme": "",
-        "overlay_type": "disabled",
-        "padding_top": 30,
-        "padding_bottom": 30
+        "width": "wrapper--full-padded",
+        "reverse_blocks": false,
+        "color_scheme": "scheme-b554e65b-3af1-4b95-85d5-02f0bf781144",
+        "padding_top": 50,
+        "padding_bottom": 50
       }
-    },
-    "17617809778944bc39": {
-      "type": "_blocks",
-      "blocks": {
-        "ai_gen_block_67beea0_T9dEYm": {
-          "type": "ai_gen_block_67beea0",
-          "settings": {
-            "section_heading": "",
-            "section_heading_tag": "h2",
-            "section_heading_size": 32,
-            "section_heading_size_mobile": 22,
-            "section_heading_spacing": 40,
-            "section_heading_spacing_mobile": 32,
-            "background_image": "shopify://shop_images/Bloom_Culture_LLAYTON-35.webp",
-            "overlay_color": "#f7f6f0",
-            "overlay_opacity": 0,
-            "box_bg_color": "#fdfcf8",
-            "box_border_color": "#3b3b3b",
-            "box_border_hover_color": "#2a2a2a",
-            "box_1_icon": "shopify://shop_images/3_fc05d3c5-f8e4-4fd8-bc38-44b73052c47a.png",
-            "box_1_heading": "Pick Your Collection",
-            "box_1_description": "Browse our florist-curated collections & select your wedding flower color palette + package size or create your own with a custom design.",
-            "box_2_icon": "shopify://shop_images/2_6e5f978d-41bd-4230-8f96-e19997651634.png",
-            "box_2_heading": "Unbox & Hydrate",
-            "box_2_description": "When your wholesale flowers arrive, prep & hydrate your flowers by following our step-by-step care instructions.",
-            "box_3_icon": "shopify://shop_images/bcf_flower_icon_444a9f4d-4a85-44b0-a55a-c8f80095c5d2.png",
-            "box_3_heading": "Make Your Arrangements",
-            "box_3_description": "Using our simple floral recipes & tutorials, you & your crew will make lasting memories while making your own flower arrangements.",
-            "heading_size": 26,
-            "heading_size_mobile": 20,
-            "description_size": 18,
-            "description_size_mobile": 16,
-            "icon_size": 70,
-            "icon_size_mobile": 60,
-            "section_padding_top": 60,
-            "section_padding_bottom": 60,
-            "section_padding_horizontal": 40,
-            "section_padding_top_mobile": 40,
-            "section_padding_bottom_mobile": 40,
-            "section_padding_horizontal_mobile": 20,
-            "box_spacing": 30,
-            "box_spacing_mobile": 20,
-            "box_padding": 40,
-            "icon_spacing": 20,
-            "heading_spacing": 15,
-            "enable_animation": true
-          },
-          "blocks": {}
-        }
-      },
-      "block_order": [
-        "ai_gen_block_67beea0_T9dEYm"
-      ],
-      "settings": {}
     },
     "section_collections_list_zUAwEY": {
       "type": "section-collections-list",
@@ -334,14 +284,14 @@
         "collection_N9LPYH": {
           "type": "collection",
           "settings": {
-            "collection": "the-country-home-collection",
+            "collection": "the-green-white-collection",
             "title": ""
           }
         },
         "collection_7HN9ta": {
           "type": "collection",
           "settings": {
-            "collection": "the-strawberry-champagne-collection",
+            "collection": "the-orange-collection",
             "title": ""
           }
         },
@@ -369,16 +319,18 @@
         "collection_kLhKxp"
       ],
       "settings": {
-        "title": "Explore Our DIY Flower Collections",
+        "title": "Shop DIY Flower Kits",
         "heading_font_size": "heading-large",
-        "description": "<p>All the flowers you need to make the arrangements shown, delivered to your door - for up to 60% less than using a traditional florist!</p>",
+        "description": "<p><strong>We've already done the math.</strong><br/>Every collection includes the flowers, recipes, and stem counts you need - for up to 60% less than using a traditional florist!</p>",
         "text_font_size": "body-medium",
-        "button_text": "View All",
+        "button_text": "Shop DIY Kits",
         "button_url": "shopify://collections/diy-collections",
         "button_type": "btn--primary",
         "button_size": "",
         "button_style": "btn--solid",
         "show_arrow": false,
+        "button_2_text": "Kit Size Help",
+        "button_2_url": "shopify://pages/find-your-collection",
         "aspect_ratio": 1,
         "width": "wrapper--full-padded",
         "layout": "grid",
@@ -388,6 +340,139 @@
         "padding_top": 32,
         "padding_bottom": 32,
         "heading_tag": "automatic"
+      }
+    },
+    "section_rich_text_DNCdkx": {
+      "type": "section-rich-text",
+      "blocks": {
+        "heading_nYYagJ": {
+          "type": "heading",
+          "settings": {
+            "title": "Plan. Create. Celebrate.",
+            "heading_font_size": "heading-large",
+            "padding_bottom": 16,
+            "heading_tag": "automatic"
+          }
+        },
+        "text_YyWxcr": {
+          "type": "text",
+          "settings": {
+            "text": "<p><strong>No flower experience required.</strong><br/>We calculate the flowers. You create the magic. </p>",
+            "text_font_size": "body-medium",
+            "padding_bottom": 16
+          }
+        },
+        "buttons_LVenXj": {
+          "type": "buttons",
+          "settings": {
+            "button_text": "Learn more",
+            "button_url": "shopify://pages/how-it-works",
+            "button_type": "btn--primary",
+            "button_size": "",
+            "button_style": "btn--solid",
+            "show_arrow": false,
+            "padding_bottom": 16
+          }
+        }
+      },
+      "block_order": [
+        "heading_nYYagJ",
+        "text_YyWxcr",
+        "buttons_LVenXj"
+      ],
+      "name": "Rich text",
+      "settings": {
+        "align_text": "text-center",
+        "width": "wrapper--narrow",
+        "color_scheme": "scheme-b554e65b-3af1-4b95-85d5-02f0bf781144",
+        "overlay_type": "disabled",
+        "padding_top": 30,
+        "padding_bottom": 30
+      }
+    },
+    "17617809778944bc39": {
+      "type": "_blocks",
+      "blocks": {
+        "ai_gen_block_67beea0_T9dEYm": {
+          "type": "ai_gen_block_67beea0",
+          "settings": {
+            "section_heading": "",
+            "section_heading_tag": "h2",
+            "section_heading_size": 32,
+            "section_heading_size_mobile": 22,
+            "section_heading_spacing": 40,
+            "section_heading_spacing_mobile": 32,
+            "background_image": "shopify://shop_images/Bloom_Culture_LLAYTON-35.webp",
+            "overlay_color": "#f7f6f0",
+            "overlay_opacity": 0,
+            "box_bg_color": "#fdfcf8",
+            "box_border_color": "#3b3b3b",
+            "box_border_hover_color": "#2a2a2a",
+            "box_1_icon": "shopify://shop_images/3_fc05d3c5-f8e4-4fd8-bc38-44b73052c47a.png",
+            "box_1_heading": "Plan",
+            "box_1_description": "Choose a collection or build your own package. We'll calculate exactly what flowers you need and provide florist-designed recipes.",
+            "box_2_icon": "shopify://shop_images/2_6e5f978d-41bd-4230-8f96-e19997651634.png",
+            "box_2_heading": "Create",
+            "box_2_description": "When your flowers arrive, follow our recipes, tutorials, and planning tools to create your arrangements with confidence.",
+            "box_3_icon": "shopify://shop_images/bcf_flower_icon_444a9f4d-4a85-44b0-a55a-c8f80095c5d2.png",
+            "box_3_heading": "Celebrate",
+            "box_3_description": "Spend less on flowers, stay true to your vision, and celebrate knowing you created something amazing yourself.",
+            "heading_size": 26,
+            "heading_size_mobile": 20,
+            "description_size": 18,
+            "description_size_mobile": 16,
+            "icon_size": 70,
+            "icon_size_mobile": 60,
+            "section_padding_top": 60,
+            "section_padding_bottom": 60,
+            "section_padding_horizontal": 40,
+            "section_padding_top_mobile": 40,
+            "section_padding_bottom_mobile": 40,
+            "section_padding_horizontal_mobile": 20,
+            "box_spacing": 30,
+            "box_spacing_mobile": 20,
+            "box_padding": 40,
+            "icon_spacing": 20,
+            "heading_spacing": 15,
+            "enable_animation": true
+          },
+          "blocks": {}
+        }
+      },
+      "block_order": [
+        "ai_gen_block_67beea0_T9dEYm"
+      ],
+      "settings": {}
+    },
+    "section_announcement_34KFfb": {
+      "type": "section-announcement",
+      "blocks": {
+        "text_HN4aC6": {
+          "type": "text",
+          "settings": {
+            "text": "<p>Need Something More Custom? ✦ Fully Personalized Flower Plans Available  ✦  Designed Around Your Style, Colors & Budget ✦ Created Just For You ✦</p>",
+            "text_font_size": "body-x-large",
+            "color": "rgba(0,0,0,0)",
+            "target_device_enabled": false,
+            "target_device": "mobile"
+          }
+        }
+      },
+      "block_order": [
+        "text_HN4aC6"
+      ],
+      "name": "Scrolling text",
+      "settings": {
+        "slider_speed": 7,
+        "text_alignment": "center",
+        "marquee_speed": 75,
+        "direction": "ticker-rtl",
+        "message_spacing": 5,
+        "show_border": false,
+        "layout": "marquee",
+        "color_scheme": "scheme-7",
+        "padding_top": 10,
+        "padding_bottom": 10
       }
     },
     "section_double_NeAtrX": {
@@ -405,7 +490,7 @@
         "text_aUQTgN": {
           "type": "text",
           "settings": {
-            "text": "<p>Our most-loved service — tailor every bloom, color, and style to your event with our team’s expert floral advice.</p>",
+            "text": "<p>Our most-loved service! Tailor every bloom, color, and style to your event with our team’s expert floral advice.</p>",
             "text_font_size": "body-medium",
             "padding_bottom": 16
           }
@@ -430,10 +515,10 @@
       ],
       "name": "Image with text",
       "settings": {
-        "image_1": "shopify://shop_images/give_image_a_black_studio_back_Nano_Banana_2_68623.webp",
+        "image_1": "shopify://shop_images/remove_the_plate_and_all_glass_Nano_Banana_2_41935.webp",
         "image_width": "three-quarters",
         "text_alignment": "text-left",
-        "layout": "",
+        "layout": "is-reversed",
         "width": "wrapper--full",
         "height": "screen-height-three-quarters",
         "mobile_height": "screen-height-two-thirds--mobile",
@@ -453,9 +538,9 @@
             "image": "shopify://shop_images/Bloom_Culture_LLAYTON-186.jpg",
             "image_width": 100,
             "image_shape": "normal",
-            "title": "Explore Our Custom Services",
+            "title": "Need Something More Custom?",
             "heading_font_size": "heading-small",
-            "text": "<p>Discover real Bloom Culture designs and learn how our custom floral planning service works. See examples from past couples and explore the options available for your day.</p>",
+            "text": "<p>Have a specific vision, color palette, or flower wishlist? We'll create a personalized flower plan tailored to your style, budget, and overall wedding vibes.</p>",
             "text_font_size": "body-medium",
             "button_text": "Explore Custom",
             "button_url": "https://bloomcultureflowers.com/pages/custom-floral-design",
@@ -476,7 +561,7 @@
             "image_shape": "normal",
             "title": "Plan Your Budget",
             "heading_font_size": "heading-small",
-            "text": "<p>Get clarity and confidence as you plan your floral budget. Our estimator helps you explore options, compare styles, and find designs that fit beautifully within your price range — so you can plan confidently with no last-minute surprises or strain on your budget.</p><p></p>",
+            "text": "<p>Get clarity and confidence as you plan your floral budget. Our estimator helps you explore options, compare styles, and find designs that fit beautifully within your price range.</p><p></p>",
             "text_font_size": "body-medium",
             "button_text": "Try the Estimator",
             "button_url": "shopify://pages/budget-estimator",
@@ -497,9 +582,9 @@
             "image_shape": "normal",
             "title": "We'll Show You How",
             "heading_font_size": "heading-small",
-            "text": "<p>From recipes to arranging tutorials, we’ll walk you through every step of creating your own stunning wedding flowers. Learn insider techniques that make setup seamless — and your blooms unforgettable.</p>",
+            "text": "<p>Our step-by-step tutorials and flower recipes help you create professional-looking wedding flowers with confidence, even if you've never arranged flowers before</p>",
             "text_font_size": "body-medium",
-            "button_text": "Our Tutorials",
+            "button_text": "View Tutorials",
             "button_url": "https://bloomcultureflowers.com/blogs/tutorials",
             "button_type": "btn--primary",
             "button_size": "",
@@ -844,9 +929,9 @@
           "type": "text",
           "settings": {
             "subheading": "The DIY Flower Planner",
-            "title": "The first and only DIY Wedding Flower planner.",
+            "title": "DIY Wedding Flower Planner.",
             "heading_font_size": "heading-large",
-            "text": "<p>THE ONLY planner built to walk you through DIY wedding flowers — step by step. Our interactive DIY Wedding Flower Planner, that's included with every purchase, will tell you everything you need to know! <br/>Enter your email and start exploring the planner instantly — we'll send the link to your inbox too, so you can pick up anytime.</p>",
+            "text": "<p><strong>Stop guessing what flowers you need.</strong><br/><br/>The DIY Wedding Flower Planner helps you determine quantities, build a realistic budget, and create a clear and DOABLE plan for your DIY wedding flowers.</p><p><br/>Enter your email and start exploring the planner instantly. We'll send the link to your inbox too, so you can pick up anytime.</p>",
             "text_font_size": "body-medium",
             "button_text": "Preview Planner",
             "button_url": "https://bloomculture.myflodesk.com/planner-preview",
@@ -899,37 +984,6 @@
         "color_scheme": "scheme-1",
         "padding_top": 0,
         "padding_bottom": 0
-      }
-    },
-    "section_announcement_34KFfb": {
-      "type": "section-announcement",
-      "blocks": {
-        "text_HN4aC6": {
-          "type": "text",
-          "settings": {
-            "text": "<p><strong>All flower orders ship free!</strong> ✦ <strong>The only DIY wedding flower planner built by an actual florist </strong>✦ <strong>Florist-grade blooms for DIY couples</strong> ✦</p>",
-            "text_font_size": "body-x-large",
-            "color": "rgba(0,0,0,0)",
-            "target_device_enabled": false,
-            "target_device": "mobile"
-          }
-        }
-      },
-      "block_order": [
-        "text_HN4aC6"
-      ],
-      "name": "Scrolling text",
-      "settings": {
-        "slider_speed": 7,
-        "text_alignment": "center",
-        "marquee_speed": 75,
-        "direction": "ticker-rtl",
-        "message_spacing": 5,
-        "show_border": false,
-        "layout": "marquee",
-        "color_scheme": "scheme-7",
-        "padding_top": 10,
-        "padding_bottom": 10
       }
     },
     "section_custom_content_Dxgage": {
@@ -1390,9 +1444,11 @@
     "section_video_zN8Piw",
     "section_press_logos_YR9xe7",
     "section_announcement_TwzVLz",
+    "section_products_image_6xDAXA",
+    "section_collections_list_zUAwEY",
     "section_rich_text_DNCdkx",
     "17617809778944bc39",
-    "section_collections_list_zUAwEY",
+    "section_announcement_34KFfb",
     "section_double_NeAtrX",
     "section_columns_xRLP6W",
     "section_collections_list_hover_YiRNam",
@@ -1401,7 +1457,6 @@
     "section_custom_content_LXWmVB",
     "f27461d2-70c1-418a-a7f3-b521b806b8e6",
     "section_custom_content_FjPmHH",
-    "section_announcement_34KFfb",
     "section_custom_content_Dxgage",
     "section_rich_text_zbkdka",
     "17625385448d4f1537",

@@ -11,9 +11,14 @@
   "sections": {
     "hero": {
       "type": "collection-image-with-title",
+      "custom_css": [],
       "settings": {
         "show_title": true,
-        "show_description": false,
+        "show_description": true,
+        "show_button": true,
+        "button_label": "See Which size fits? →",
+        "button_link": "shopify://pages/find-your-collection",
+        "button_style": "btn--primary",
         "flex_align": "align--middle-center",
         "color_scheme": "",
         "show_text_background": false,
@@ -208,6 +213,8 @@
         "button_size": "",
         "button_style": "btn--solid",
         "show_arrow": false,
+        "button_2_text": "",
+        "button_2_url": "",
         "aspect_ratio": 1,
         "width": "wrapper--full-padded",
         "layout": "grid",
@@ -332,6 +339,8 @@
         "button_size": "",
         "button_style": "btn--solid",
         "show_arrow": false,
+        "button_2_text": "",
+        "button_2_url": "",
         "aspect_ratio": 1,
         "width": "wrapper--full-padded",
         "layout": "grid",
@@ -505,6 +514,10 @@
         "padding_top": 50,
         "padding_bottom": 50
       }
+    },
+    "178180511892a76ef2": {
+      "type": "_blocks",
+      "settings": {}
     }
   },
   "order": [
@@ -516,6 +529,7 @@
     "main",
     "subcollections",
     "078c4d72-7d0f-43bb-abd7-6f409c4993f2",
-    "9c1f133e-c4c4-4837-919b-a7758cc9e879"
+    "9c1f133e-c4c4-4837-919b-a7758cc9e879",
+    "178180511892a76ef2"
   ]
 }

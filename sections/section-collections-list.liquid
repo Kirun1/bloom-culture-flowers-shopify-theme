@@ -106,26 +106,37 @@
           </div>
         {%- endif -%}
 
-        {%- if button_text != blank -%}
-          {%- assign animation_order = animation_order | plus: 1 -%}
-          <div
-            class="grid__heading-actions"
-            data-aos="hero"
-            data-aos-anchor="{{ animation_anchor }}"
-            data-aos-order="{{ animation_order }}"
-          >
-            <a
-              class="btn {{ button_style }} {{ section.settings.button_size }} {{ section.settings.button_type }}"
-              href="{{ section.settings.button_url }}"
-            >
-              <span>{{ button_text | escape }}</span>
-
-              {%- if section.settings.show_arrow -%}
-                {%- render 'icon-nav-arrow-right' -%}
-              {%- endif -%}
-            </a>
-          </div>
+       {%- if button_text != blank or section.settings.button_2_text != blank -%}
+  {%- assign animation_order = animation_order | plus: 1 -%}
+  <div
+    class="grid__heading-actions"
+    data-aos="hero"
+    data-aos-anchor="{{ animation_anchor }}"
+    data-aos-order="{{ animation_order }}"
+style="display: flex; gap: 12px; flex-wrap: wrap; justify-content: center;"
+  >
+    {%- if button_text != blank -%}
+      <a
+        class="btn {{ button_style }} {{ section.settings.button_size }} {{ section.settings.button_type }}"
+        href="{{ section.settings.button_url }}"
+      >
+        <span>{{ button_text | escape }}</span>
+        {%- if section.settings.show_arrow -%}
+          {%- render 'icon-nav-arrow-right' -%}
         {%- endif -%}
+      </a>
+    {%- endif -%}
+
+    {%- if section.settings.button_2_text != blank -%}
+      <a
+        class="btn {{ button_style }} {{ section.settings.button_size }} {{ section.settings.button_type }}"
+        href="{{ section.settings.button_2_url }}"
+      >
+        <span>{{ section.settings.button_2_text | escape }}</span>
+      </a>
+    {%- endif -%}
+  </div>
+{%- endif -%}
       </div>
     {%- endif -%}
 
@@ -277,6 +288,16 @@
       "label": "Show arrow",
       "default": false
     },
+    {
+  "type": "text",
+  "id": "button_2_text",
+  "label": "Button 2 Text"
+},
+{
+  "type": "url",
+  "id": "button_2_url",
+  "label": "Button 2 Link"
+},
     {
       "type": "header",
       "content": "Images"

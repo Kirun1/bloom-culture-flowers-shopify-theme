@@ -92,19 +92,6 @@
             "padding_bottom": 25
           }
         },
-        "features_jwYxG6": {
-          "type": "features",
-          "settings": {
-            "icon_name": "icon-info-empty",
-            "icon_size": 20,
-            "title": "Designer's Note",
-            "text_font_size": "body-medium",
-            "text": "<p>Please note that color may differ slightly from how it appears on your screen due to varying monitor settings.</p>",
-            "bg_color": "#ece7e9",
-            "color": "#212121",
-            "padding_bottom": 16
-          }
-        },
         "9f93ba5f-fee5-4359-98b5-5c0025d6c36e": {
           "type": "divider",
           "disabled": true,
@@ -147,6 +134,19 @@
             "layout": "left",
             "padding_bottom": 16
           }
+        },
+        "features_jwYxG6": {
+          "type": "features",
+          "settings": {
+            "icon_name": "icon-info-empty",
+            "icon_size": 20,
+            "title": "Designer's Note",
+            "text_font_size": "body-x-small",
+            "text": "<p>Please note that color may differ slightly from how it appears on your screen due to varying monitor settings.</p>",
+            "bg_color": "#ece7e9",
+            "color": "#212121",
+            "padding_bottom": 16
+          }
         }
       },
       "block_order": [
@@ -158,11 +158,11 @@
         "divider_aiLF8x",
         "buttons",
         "divider_a7EeVG",
-        "features_jwYxG6",
         "9f93ba5f-fee5-4359-98b5-5c0025d6c36e",
         "ef26b3b5-acbd-4ab1-a02c-505142dbbc4b",
         "complementary_products_xjga3e",
-        "text_ENVx8d"
+        "text_ENVx8d",
+        "features_jwYxG6"
       ],
       "settings": {
         "product_sticky_enable": true,
@@ -226,11 +226,11 @@
             "section_heading_spacing": 40,
             "section_heading_spacing_mobile": 32,
             "background_image": "shopify://shop_images/Bloom_Culture_LLAYTON-167.jpg",
-            "overlay_color": "#F7F6F0",
+            "overlay_color": "#f7f6f0",
             "overlay_opacity": 0.5,
-            "box_bg_color": "#F7F6F0",
-            "box_border_color": "#3B3B3B",
-            "box_border_hover_color": "#2A2A2A",
+            "box_bg_color": "#f7f6f0",
+            "box_border_color": "#3b3b3b",
+            "box_border_hover_color": "#2a2a2a",
             "box_1_icon": "shopify://shop_images/bcf_green_truck.png",
             "box_1_heading": "Fast Shipping",
             "box_1_description": "Fast delivery means your flowers arrive in great condition.",

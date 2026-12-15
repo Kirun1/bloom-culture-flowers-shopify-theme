@@ -40,8 +40,8 @@
         "checkout_buttons_QyU3eP"
       ],
       "settings": {
-        "text_font_size": "body-medium",
-        "color_scheme": "",
+        "text_font_size": "body-small",
+        "color_scheme": "scheme-8",
         "padding_top": 80,
         "padding_bottom": 50
       }
