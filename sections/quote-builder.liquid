@@ -680,10 +680,11 @@
   var root = document.getElementById('bcf-quote');
   var PRODUCTS = window.BCF_PRODUCTS, CATS = window.BCF_CATEGORIES;
 
-  /* Re-render collapsed row thumbnails and pickers as soon as Shopify image data arrives */
+  /* Re-render collapsed row thumbnails, pickers, and step 3 results as soon as Shopify image/price data arrives */
   window.addEventListener('bcf:synced', function(){
     if (typeof renderPalette === 'function') renderPalette();
     if (typeof renderGalTiles === 'function') renderGalTiles('');
+    if (step === 3 && typeof renderResults === 'function') renderResults();
   });
 
   /* Auto-detect sticky header height so gallery popup clears the nav */
@@ -1291,13 +1292,14 @@
     recompute();
   }
   function buildSummary(){
+    ensureAmounts();
     var lines=[];
-    CATS.forEach(function(cat){ var cp=cat.pieces.filter(function(p){return p.qty>0;}); if(!cp.length) return; lines.push(''); lines.push(cat.name.toUpperCase()); cp.forEach(function(p){ var mult=p.mult||1; lines.push((p.qty>1?p.qty+'x ':'')+p.name+(mult>1?' (set of '+mult+')':'')); p.recipe.forEach(function(sl,i){ if(removed[p.id] && removed[p.id][i]) return; var fl=slotFlower(p,i); var amt=amounts[p.id][i]; lines.push('   - '+(sl[2]==='b'?frac(amt)+' bunch':amt+' stem'+(amt>1?'s':''))+' '+fl); }); (additions[p.id]||[]).forEach(function(a){ lines.push('   - '+(a.unit==='b'?frac(a.amt)+' bunch':a.amt+' stem'+(a.amt>1?'s':''))+' '+a.name+' (added)'); }); }); });
+    CATS.forEach(function(cat){ var cp=cat.pieces.filter(function(p){return p.qty>0;}); if(!cp.length) return; lines.push(''); lines.push(cat.name.toUpperCase()); cp.forEach(function(p){ var mult=p.mult||1; lines.push((p.qty>1?p.qty+'x ':'')+p.name+(mult>1?' (set of '+mult+')':'')); p.recipe.forEach(function(sl,i){ if(removed[p.id] && removed[p.id][i]) return; var fl=slotFlower(p,i); var amt=(amounts[p.id]&&amounts[p.id][i]!=null)?amounts[p.id][i]:sl[1]; lines.push('   - '+(sl[2]==='b'?frac(amt)+' bunch':amt+' stem'+(amt>1?'s':''))+' '+fl); }); (additions[p.id]||[]).forEach(function(a){ lines.push('   - '+(a.unit==='b'?frac(a.amt)+' bunch':a.amt+' stem'+(a.amt>1?'s':''))+' '+a.name+' (added)'); }); }); });
     if(alacarte.length){ lines.push(''); lines.push('EXTRA FLOWERS'); alacarte.forEach(function(a){ lines.push('   - '+a.bunches+' bunch'+(a.bunches>1?'es':'')+' '+a.name); }); }
     var demand={}, order=[];
-    selectedPieces().forEach(function(p){ var mult=(p.mult||1)*p.qty; p.recipe.forEach(function(sl,i){ if(isOpt(sl) && removed[p.id]&&removed[p.id][i])return; var fl=slotFlower(p,i); var pr=prod(fl); if(!pr)return; var u=amounts[p.id][i]; var bu=sl[2]==='b'?u:u/pr.stems; if(!demand[fl]){demand[fl]={bu:0};order.push(fl);} demand[fl].bu+=bu*mult; }); (additions[p.id]||[]).forEach(function(a){ var pr=prod(a.name); if(!pr)return; var bu=a.unit==='b'?a.amt:a.amt/pr.stems; if(!demand[a.name]){demand[a.name]={bu:0};order.push(a.name);} demand[a.name].bu+=bu*mult; }); });
+    selectedPieces().forEach(function(p){ var mult=(p.mult||1)*p.qty; p.recipe.forEach(function(sl,i){ if(isOpt(sl) && removed[p.id]&&removed[p.id][i])return; var fl=slotFlower(p,i); var pr=prod(fl); if(!pr)return; var u=(amounts[p.id]&&amounts[p.id][i]!=null)?amounts[p.id][i]:sl[1]; var bu=sl[2]==='b'?u:u/pr.stems; if(!demand[fl]){demand[fl]={bu:0};order.push(fl);} demand[fl].bu+=bu*mult; }); (additions[p.id]||[]).forEach(function(a){ var pr=prod(a.name); if(!pr)return; var bu=a.unit==='b'?a.amt:a.amt/pr.stems; if(!demand[a.name]){demand[a.name]={bu:0};order.push(a.name);} demand[a.name].bu+=bu*mult; }); });
     alacarte.forEach(function(a){ var pr=prod(a.name); if(!pr)return; if(!demand[a.name]){demand[a.name]={bu:0};order.push(a.name);} demand[a.name].bu+=a.bunches; });
-    var shop=[], total=0; order.forEach(function(fl){ var pr=prod(fl); var b=Math.max(1,Math.ceil(demand[fl].bu-1e-9)); total+=b*pr.bunch; shop.push(b+' bunch '+fl+' ($'+Math.round(b*pr.bunch)+')'); });
+    var shop=[], total=0; order.forEach(function(fl){ var pr=prod(fl); if(!pr) return; var b=Math.max(1,Math.ceil(demand[fl].bu-1e-9)); total+=b*pr.bunch; shop.push(b+' bunch '+fl+' ($'+Math.round(b*pr.bunch)+')'); });
     return { pieces:lines, shop:shop, total:total };
   }
   function openTailor(){
@@ -1582,31 +1584,6 @@
     if(n===2) root.classList.add('s2');
     if(n===3) root.classList.add('s3');
 
-    /* === GA4 Custom Event Funnel Dispatch === */
-    if (n === 1) {
-      if (!_ga4EventsFired.started) {
-        _ga4EventsFired.started = true;
-        trackGA4Event('byop_builder_started', { step: 1 });
-      }
-    } else if (n === 2) {
-      if (!_ga4EventsFired.step1) {
-        _ga4EventsFired.step1 = true;
-        var totalArr = 0; selectedPieces().forEach(function(p){ totalArr += p.qty; });
-        trackGA4Event('byop_step_1_completed', { step: 1, total_arrangements: totalArr });
-      }
-    } else if (n === 3) {
-      if (!_ga4EventsFired.step2) {
-        _ga4EventsFired.step2 = true;
-        trackGA4Event('byop_step_2_completed', { step: 2 });
-      }
-      if (!_ga4EventsFired.step3) {
-        _ga4EventsFired.step3 = true;
-        var sum = buildSummary();
-        setTimeout(function() {
-          trackGA4Event('byop_step_3_viewed', { step: 3, estimated_total: sum.total || 0 });
-        }, 100);
-      }
-    }
     root.querySelectorAll('.stepdot').forEach(function(d){
       var s=+d.getAttribute('data-step');
       d.classList.toggle('on',s===n); d.classList.toggle('done',s<n);
@@ -1619,6 +1596,36 @@
     if(n<3) next.style.display='inline-block';
     try{ root.scrollIntoView({block:'start'}); }catch(e){}
     saveState();
+
+    /* === GA4 Custom Event Funnel Dispatch (runs after DOM & amounts are initialized) === */
+    try {
+      if (n === 1) {
+        if (!_ga4EventsFired.started) {
+          _ga4EventsFired.started = true;
+          trackGA4Event('byop_builder_started', { step: 1 });
+        }
+      } else if (n === 2) {
+        if (!_ga4EventsFired.step1) {
+          _ga4EventsFired.step1 = true;
+          var totalArr = 0; selectedPieces().forEach(function(p){ totalArr += p.qty; });
+          trackGA4Event('byop_step_1_completed', { step: 1, total_arrangements: totalArr });
+        }
+      } else if (n === 3) {
+        if (!_ga4EventsFired.step2) {
+          _ga4EventsFired.step2 = true;
+          trackGA4Event('byop_step_2_completed', { step: 2 });
+        }
+        if (!_ga4EventsFired.step3) {
+          _ga4EventsFired.step3 = true;
+          var sum = buildSummary();
+          setTimeout(function() {
+            trackGA4Event('byop_step_3_viewed', { step: 3, estimated_total: sum.total || 0 });
+          }, 100);
+        }
+      }
+    } catch (gaErr) {
+      console.warn('[GA4 Step Dispatch Error]', gaErr);
+    }
   }
   function updateBar(){
     if(step!==1) return;
