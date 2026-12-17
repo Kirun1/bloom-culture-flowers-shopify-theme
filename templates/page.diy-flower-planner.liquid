@@ -3,18 +3,20 @@
 {% endcomment %}
 
 {% if customer %}
-  {% comment %} Check for bypass tag first (staff, manual test accounts) {% endcomment %}
+  {% comment %} Check for bypass tag first (staff, manual test accounts), then any qualifying paid order within 2 years {% endcomment %}
   {% assign has_access = false %}
   {% if customer.tags contains 'planner-bypass' %}
     {% assign has_access = true %}
-  {% elsif customer.tags contains 'planner-access' %}
+  {% else %}
     {% comment %} Rolling 2-year window validation (2 years = 730 days = 63,072,000 seconds) {% endcomment %}
     {% assign two_years_ago_seconds = 'now' | date: '%s' | minus: 63072000 %}
     {% for order in customer.orders %}
       {% assign order_date_seconds = order.created_at | date: '%s' | plus: 0 %}
-      {% if order.financial_status == 'paid' and order_date_seconds >= two_years_ago_seconds %}
-        {% assign has_access = true %}
-        {% break %}
+      {% if order.cancelled == false and order_date_seconds >= two_years_ago_seconds %}
+        {% if order.financial_status == 'paid' or order.financial_status == 'partially_refunded' %}
+          {% assign has_access = true %}
+          {% break %}
+        {% endif %}
       {% endif %}
     {% endfor %}
   {% endif %}
