@@ -34,6 +34,156 @@
     --PT: {{ section.settings.padding_top }}px;
     --PB: {{ section.settings.padding_bottom }}px;
   }
+
+  /* Bloom Culture: 3-step cart flow & dual-gate checkout validation */
+  .bcf-cart-step-badge {
+    display: inline-flex;
+    align-items: center;
+    gap: 9px;
+    margin-bottom: 10px;
+    font-size: 13px;
+    font-weight: 700;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+    color: var(--text, #131f15);
+  }
+  .bcf-cart-step-num {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 24px;
+    height: 24px;
+    flex-shrink: 0;
+    border-radius: 999px;
+    background: #3a4d39;
+    color: #ffffff;
+    font-size: 12px;
+    font-weight: 700;
+    line-height: 1;
+  }
+  .bcf-cart-step {
+    background: #ffffff;
+    border: 1.5px solid rgba(19, 31, 21, 0.14);
+    border-radius: 10px;
+    padding: 14px 16px;
+    margin-bottom: 14px;
+    transition: border-color 0.2s ease, box-shadow 0.2s ease;
+  }
+  .bcf-cart-step.is-complete {
+    border-color: rgba(58, 77, 57, 0.45);
+  }
+  .bcf-cart-step.is-missing {
+    border-color: #cf295b;
+    box-shadow: 0 0 0 3px rgba(207, 41, 91, 0.14);
+  }
+  .bcf-cart-step-head {
+    display: flex;
+    align-items: center;
+    gap: 9px;
+    margin-bottom: 10px;
+  }
+  .bcf-cart-step-title {
+    font-size: 14px;
+    font-weight: 700;
+    color: #131f15;
+    flex: 1;
+  }
+  .bcf-cart-step-status {
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: 0.04em;
+    text-transform: uppercase;
+    padding: 3px 8px;
+    border-radius: 999px;
+    background: rgba(207, 41, 91, 0.1);
+    color: #aa2138;
+    white-space: nowrap;
+  }
+  .bcf-cart-step.is-complete .bcf-cart-step-status {
+    background: rgba(58, 77, 57, 0.12);
+    color: #2b3c2c;
+  }
+  .bcf-cart-step.is-complete .bcf-cart-step-num {
+    background: #2b3c2c;
+  }
+  #bcfCartStepDate.is-hidden {
+    display: none;
+  }
+  #bcfBirdMount #birdchime-slots-box {
+    margin: 0 !important;
+    padding: 0 !important;
+  }
+
+  /* Bigger, clearer Terms checkbox */
+  .bcf-terms-row {
+    display: flex;
+    align-items: flex-start;
+    gap: 12px;
+    padding: 10px 12px;
+    border-radius: 8px;
+    background: #f7f6f0;
+    border: 1px solid rgba(19, 31, 21, 0.12);
+    cursor: pointer;
+    margin: 0;
+  }
+  .bcf-terms-row:hover {
+    border-color: rgba(58, 77, 57, 0.45);
+  }
+  input.cart__acceptance__input.bcf-acceptance-input {
+    width: 22px !important;
+    height: 22px !important;
+    min-width: 22px;
+    min-height: 22px;
+    margin: 1px 0 0 0 !important;
+    cursor: pointer;
+    accent-color: #3a4d39;
+    flex-shrink: 0;
+  }
+  .cart__acceptance__label.bcf-acceptance-label {
+    font-size: 13.5px;
+    line-height: 1.45;
+    color: #131f15;
+    cursor: pointer;
+  }
+  .cart__acceptance__label.bcf-acceptance-label p {
+    margin: 0;
+  }
+  .cart__acceptance__label.bcf-acceptance-label a {
+    text-decoration: underline;
+    font-weight: 600;
+    color: #3a4d39;
+  }
+
+  /* Disable theme's old terms-only ::after blocker; unified dual-gate handles locking */
+  .cart .cart__buttons--disabled::after {
+    display: none !important;
+  }
+  .cart [data-terms-error-message] {
+    display: none !important;
+  }
+  .cart .cart__buttons.bcf-checkout-locked .cart__checkout {
+    opacity: 0.52 !important;
+    cursor: not-allowed !important;
+  }
+  .cart .cart__buttons.bcf-checkout-locked .additional-checkout-buttons {
+    opacity: 0.52;
+    pointer-events: none;
+  }
+  .bcf-checkout-error {
+    display: none;
+    margin: 0 0 12px;
+    padding: 11px 14px;
+    border-radius: 8px;
+    background: #fdf2f4;
+    border: 1.5px solid #cf295b;
+    color: #8c1a2e;
+    font-size: 13px;
+    font-weight: 600;
+    line-height: 1.45;
+  }
+  .bcf-checkout-error.is-visible {
+    display: block;
+  }
 {%- endstyle -%}
 <div class="cart-holder {{ color_scheme }}">
   <div
@@ -131,6 +281,10 @@
 
       <div class="cart__inner">
         <div class="cart__content">
+          <div class="bcf-cart-step-badge">
+            <span class="bcf-cart-step-num">1</span>
+            <span>Review your order</span>
+          </div>
           <h1
             class="cart__title body-medium"
             data-animation="{{ animation_name }}"
@@ -284,31 +438,57 @@
 
                   {%- when 'checkout-buttons' -%}
                     <div class="cart__foot__inner">
+                      <div class="bcf-cart-step" id="bcfCartStepDate">
+                        <div class="bcf-cart-step-head">
+                          <span class="bcf-cart-step-num">2</span>
+                          <span class="bcf-cart-step-title">Select your delivery date</span>
+                          <span class="bcf-cart-step-status" id="bcfDateStatus">Required</span>
+                        </div>
+                        <div id="bcfBirdMount"></div>
+                      </div>
+
                       <div class="cart__buttons-wrapper">
                         {%- if settings.enable_accept_terms -%}
-                          <input type="hidden" name="attributes[{{ 'cart.general.accepted_terms' | t }}]" value="Yes">
-                          <input
-                            type="checkbox"
-                            class="cart__acceptance__input"
-                            name="acceptance"
-                            id="acceptance"
-                            data-cart-acceptance-checkbox
-                          >
-                          <label for="acceptance" class="cart__acceptance__label" data-cart-acceptance-label>
-                            {{- settings.accept_terms_text -}}
-                          </label>
-
-                          <p class="cart__terms cart__errors__content" data-terms-error-message></p>
+                          <div class="bcf-cart-step bcf-cart-step--terms" id="bcfCartStepTerms" style="width: 100%;">
+                            <div class="bcf-cart-step-head">
+                              <span class="bcf-cart-step-num">3</span>
+                              <span class="bcf-cart-step-title">Agree to the terms</span>
+                              <span class="bcf-cart-step-status" id="bcfTermsStatus">Required</span>
+                            </div>
+                            <input
+                              type="hidden"
+                              name="attributes[{{ 'cart.general.accepted_terms' | t }}]"
+                              value="Yes"
+                              id="bcfAcceptedTermsAttr"
+                              disabled
+                            >
+                            <label for="acceptance" class="bcf-terms-row">
+                              <input
+                                type="checkbox"
+                                class="cart__acceptance__input bcf-acceptance-input"
+                                name="acceptance"
+                                id="acceptance"
+                                data-cart-acceptance-checkbox
+                              >
+                              <span class="cart__acceptance__label bcf-acceptance-label" data-cart-acceptance-label>
+                                {{- settings.accept_terms_text -}}
+                              </span>
+                            </label>
+                            <p class="cart__terms cart__errors__content" data-terms-error-message></p>
+                          </div>
                         {%- endif -%}
 
+                        <div class="bcf-checkout-error" id="bcfCheckoutError" role="alert" aria-live="polite" style="width: 100%;"></div>
+
                         <div
-                          class="cart__buttons{% if settings.enable_accept_terms %} cart__buttons--disabled{% endif %}"
+                          class="cart__buttons bcf-checkout-locked{% if settings.enable_accept_terms %} cart__buttons--disabled{% endif %}"
                           data-cart-checkout-buttons
                         >
                           <fieldset class="cart__buttons__fieldset" data-cart-checkout-button>
                             <button
                               type="submit"
                               name="checkout"
+                              aria-disabled="true"
                               class="btn btn--full btn--primary btn--solid cart__checkout"
                             >
                               {%- if settings.show_lock_icon -%}
@@ -340,6 +520,294 @@
     </form>
   </div>
 </div>
+
+<script>
+(function () {
+  'use strict';
+
+  var form = document.getElementById('cartForm');
+  if (!form) return;
+
+  var dateStep = document.getElementById('bcfCartStepDate');
+  var birdMount = document.getElementById('bcfBirdMount');
+  var dateStatus = document.getElementById('bcfDateStatus');
+  var termsStep = document.getElementById('bcfCartStepTerms');
+  var termsStatus = document.getElementById('bcfTermsStatus');
+  var termsCheckbox = document.getElementById('acceptance');
+  var termsHiddenAttr = document.getElementById('bcfAcceptedTermsAttr');
+  var checkoutWrap = form.querySelector('[data-cart-checkout-buttons]');
+  var checkoutFieldset = form.querySelector('[data-cart-checkout-button]');
+  var checkoutBtn = form.querySelector('button[name="checkout"]');
+  var errorBanner = document.getElementById('bcfCheckoutError');
+
+  var initialAttrDate = {{ cart.attributes['Delivery Date'] | default: '' | json }};
+  var cartHasAttrDate = Boolean(initialAttrDate && String(initialAttrDate).trim());
+  var userTriedCheckout = false;
+  var calendarObserver = null;
+
+  function getBirdBox() {
+    return document.getElementById('birdchime-slots-box');
+  }
+
+  function mountBirdWidget() {
+    var box = getBirdBox();
+    if (!box || !birdMount) return;
+    if (box.parentElement !== birdMount) {
+      birdMount.appendChild(box);
+    }
+    if (!calendarObserver && typeof MutationObserver !== 'undefined') {
+      calendarObserver = new MutationObserver(function () {
+        updateGateUI();
+      });
+      calendarObserver.observe(box, {
+        childList: true,
+        subtree: true,
+        attributes: true,
+        attributeFilter: ['aria-selected', 'class', 'style', 'value']
+      });
+    }
+  }
+
+  function isDateWidgetActive() {
+    var box = getBirdBox();
+    if (!box) return false;
+    var style = window.getComputedStyle ? window.getComputedStyle(box) : null;
+    if (style && (style.display === 'none' || style.visibility === 'hidden')) return false;
+    return Boolean(
+      box.querySelector('.bcdp-widget-container, .rdp, table.rdp-table, input, button') &&
+      box.getBoundingClientRect().height > 10
+    );
+  }
+
+  function hasDomSelectedDate() {
+    var box = getBirdBox();
+    if (!box) return false;
+
+    if (box.querySelector('.rdp-day_selected, [aria-selected="true"]')) {
+      return true;
+    }
+
+    var dateInputs = form.querySelectorAll(
+      'input[name*="Delivery Date"], input[name*="delivery_date"], input[name*="delivery-date"], input[name*="DeliveryDate"]'
+    );
+    for (var i = 0; i < dateInputs.length; i++) {
+      if (dateInputs[i].value && dateInputs[i].value.trim() !== '') {
+        return true;
+      }
+    }
+    return false;
+  }
+
+  function isDateSatisfied() {
+    if (!isDateWidgetActive()) return true;
+    return hasDomSelectedDate() || cartHasAttrDate;
+  }
+
+  function isTermsSatisfied() {
+    if (!termsCheckbox) return true;
+    return Boolean(termsCheckbox.checked);
+  }
+
+  function syncTermsHiddenInput() {
+    if (termsHiddenAttr && termsCheckbox) {
+      termsHiddenAttr.disabled = !termsCheckbox.checked;
+    }
+  }
+
+  function refreshCartDateFromServer() {
+    fetch('/cart.js', { headers: { Accept: 'application/json' } })
+      .then(function (r) { return r.ok ? r.json() : null; })
+      .then(function (cart) {
+        if (!cart) return;
+        var attrDate = cart.attributes && cart.attributes['Delivery Date'];
+        cartHasAttrDate = Boolean(attrDate && String(attrDate).trim());
+        updateGateUI();
+      })
+      .catch(function () {});
+  }
+
+  function buildMissingMessage(needDate, needTerms) {
+    if (needDate && needTerms) {
+      return 'Please select your delivery date in Step 2 and agree to the terms in Step 3 before checking out.';
+    }
+    if (needDate) {
+      return 'Please select your delivery date in Step 2 before checking out.';
+    }
+    if (needTerms) {
+      return 'Please tick the box in Step 3 to agree to the terms of service before checking out.';
+    }
+    return '';
+  }
+
+  function setTextIfChanged(el, text) {
+    if (el && el.textContent !== text) {
+      el.textContent = text;
+    }
+  }
+
+  function updateGateUI() {
+    mountBirdWidget();
+    syncTermsHiddenInput();
+
+    var dateActive = isDateWidgetActive();
+    if (dateStep) {
+      dateStep.classList.toggle('is-hidden', !dateActive && !getBirdBox());
+    }
+
+    var dateOk = isDateSatisfied();
+    var termsOk = isTermsSatisfied();
+    var ready = dateOk && termsOk;
+
+    if (dateStep && dateStatus) {
+      dateStep.classList.toggle('is-complete', dateActive && dateOk);
+      setTextIfChanged(dateStatus, dateOk ? '\u2713 Selected' : 'Required');
+      if (dateOk) dateStep.classList.remove('is-missing');
+    }
+
+    if (termsStep && termsStatus) {
+      termsStep.classList.toggle('is-complete', termsOk);
+      setTextIfChanged(termsStatus, termsOk ? '\u2713 Agreed' : 'Required');
+      if (termsOk) termsStep.classList.remove('is-missing');
+    }
+
+    // Keep fieldset/button clickable so premature clicks always show a clear message
+    if (checkoutFieldset && checkoutFieldset.hasAttribute('disabled')) {
+      checkoutFieldset.removeAttribute('disabled');
+    }
+    if (checkoutBtn) {
+      if (checkoutBtn.hasAttribute('disabled')) checkoutBtn.removeAttribute('disabled');
+      if (checkoutBtn.getAttribute('aria-disabled') !== (ready ? 'false' : 'true')) {
+        checkoutBtn.setAttribute('aria-disabled', ready ? 'false' : 'true');
+      }
+    }
+    if (checkoutWrap) {
+      checkoutWrap.classList.toggle('bcf-checkout-locked', !ready);
+    }
+
+    if (ready) {
+      userTriedCheckout = false;
+      if (errorBanner) {
+        setTextIfChanged(errorBanner, '');
+        errorBanner.classList.remove('is-visible');
+      }
+    } else if (userTriedCheckout && errorBanner) {
+      setTextIfChanged(errorBanner, buildMissingMessage(!dateOk, !termsOk));
+      errorBanner.classList.add('is-visible');
+    }
+  }
+
+  function handlePrematureCheckout(e) {
+    var dateOk = isDateSatisfied();
+    var termsOk = isTermsSatisfied();
+    if (dateOk && termsOk) return;
+
+    if (e) {
+      e.preventDefault();
+      e.stopPropagation();
+      if (typeof e.stopImmediatePropagation === 'function') {
+        e.stopImmediatePropagation();
+      }
+    }
+
+    userTriedCheckout = true;
+    var needDate = !dateOk;
+    var needTerms = !termsOk;
+
+    if (dateStep) dateStep.classList.toggle('is-missing', needDate);
+    if (termsStep) termsStep.classList.toggle('is-missing', needTerms);
+
+    if (errorBanner) {
+      errorBanner.textContent = buildMissingMessage(needDate, needTerms);
+      errorBanner.classList.add('is-visible');
+    }
+
+    var focusTarget = needDate ? dateStep : termsStep;
+    if (focusTarget && typeof focusTarget.scrollIntoView === 'function') {
+      focusTarget.scrollIntoView({ behavior: 'smooth', block: 'center' });
+    }
+    updateGateUI();
+  }
+
+  // Capture-phase guards run before theme.js or third-party handlers
+  if (checkoutWrap) {
+    checkoutWrap.addEventListener('click', function (e) {
+      if (!isDateSatisfied() || !isTermsSatisfied()) {
+        handlePrematureCheckout(e);
+      }
+    }, true);
+  }
+
+  form.addEventListener('submit', function (e) {
+    if (!isDateSatisfied() || !isTermsSatisfied()) {
+      handlePrematureCheckout(e);
+    }
+  }, true);
+
+  if (termsCheckbox) {
+    termsCheckbox.addEventListener('change', function () {
+      setTimeout(updateGateUI, 0);
+    });
+  }
+
+  // Watch for Bird widget injection or theme.js toggling disabled on checkout fieldset
+  if (typeof MutationObserver !== 'undefined') {
+    var formObserver = new MutationObserver(function () {
+      var box = getBirdBox();
+      if (box && birdMount && box.parentElement !== birdMount) {
+        mountBirdWidget();
+        updateGateUI();
+      } else if (checkoutFieldset && checkoutFieldset.hasAttribute('disabled')) {
+        updateGateUI();
+      }
+    });
+    formObserver.observe(form, { childList: true, subtree: true, attributes: true, attributeFilter: ['disabled'] });
+  }
+
+  // Sync live Delivery Date cart attribute whenever Bird or cart scripts call /cart/update.js
+  if (window.fetch) {
+    var origFetch = window.fetch;
+    window.fetch = function () {
+      var req = arguments[0];
+      var url = typeof req === 'string' ? req : (req && req.url);
+      var promise = origFetch.apply(this, arguments);
+      if (url && url.indexOf('/cart/update') > -1) {
+        promise.then(function (res) {
+          try {
+            var clone = res.clone();
+            clone.json().then(function (cart) {
+              if (cart && cart.attributes !== undefined) {
+                var attrDate = cart.attributes['Delivery Date'];
+                cartHasAttrDate = Boolean(attrDate && String(attrDate).trim());
+                updateGateUI();
+              }
+            }).catch(function () {});
+          } catch (err) {}
+          return res;
+        });
+      }
+      return promise;
+    };
+  }
+
+  document.addEventListener('DOMContentLoaded', function () {
+    mountBirdWidget();
+    updateGateUI();
+    refreshCartDateFromServer();
+  });
+  window.addEventListener('load', function () {
+    mountBirdWidget();
+    updateGateUI();
+    refreshCartDateFromServer();
+  });
+
+  mountBirdWidget();
+  updateGateUI();
+  setTimeout(function () {
+    mountBirdWidget();
+    updateGateUI();
+  }, 500);
+})();
+</script>
 
 {% schema %}
 {
