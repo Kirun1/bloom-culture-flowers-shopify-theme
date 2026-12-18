@@ -310,6 +310,20 @@
   #bcf-quote .tcsec:hover{ background:rgba(247,246,240,.12); border-color:var(--cream); }
   #bcf-quote .tcsec.on{ background:rgba(247,246,240,.16); border-color:var(--cream); box-shadow:inset 3px 0 0 var(--cream); }
   #bcf-quote .tcsec.on::before{ content:'\2713  '; font-weight:700; }
+  #bcf-quote .tc-tailor-wrap{ position:relative; }
+  #bcf-quote .tc-tailor-row{ position:relative; }
+  #bcf-quote .tc-tailor-row .tcsec{ padding-left:44px; padding-right:44px; line-height:1.3; }
+  #bcf-quote .tc-help{ position:absolute; right:12px; top:50%; transform:translateY(-50%); width:24px; height:24px; border-radius:50%; border:1.5px solid rgba(247,246,240,.6); background:rgba(247,246,240,.12); color:var(--cream); font-family:var(--mono); font-size:12px; font-weight:700; display:grid; place-items:center; padding:0; cursor:pointer; z-index:2; transition:background .15s, border-color .15s; }
+  #bcf-quote .tc-help:hover, #bcf-quote .tc-tailor-wrap.help-on .tc-help{ background:var(--cream); color:var(--sage-deep); border-color:var(--cream); }
+  #bcf-quote .tc-help-pop{ display:none; position:absolute; right:0; bottom:calc(100% + 10px); width:min(310px, calc(100vw - 56px)); padding:12px 14px; border-radius:12px; background:var(--paper); color:var(--ink); border:1px solid var(--line); box-shadow:var(--shadow-md); font-family:var(--sans); font-size:12.5px; font-weight:500; line-height:1.5; text-align:left; z-index:60; }
+  #bcf-quote .tc-help-pop::after{ content:''; position:absolute; top:100%; right:16px; border:7px solid transparent; border-top-color:var(--paper); }
+  @media (hover:hover){
+    #bcf-quote .tc-help:hover + .tc-help-pop,
+    #bcf-quote .tc-help:focus-visible + .tc-help-pop,
+    #bcf-quote .tc-help-pop:hover{ display:block; }
+  }
+  #bcf-quote .tc-tailor-wrap.help-on .tc-help-pop{ display:block; }
+  #bcf-quote .tc-subnote{ font-size:12px; line-height:1.4; color:rgba(247,246,240,.78); text-align:center; margin-top:5px; }
   #bcf-quote .tcemail:empty{ display:none; }
   #bcf-quote .tcemail{ margin-top:12px; }
   #bcf-quote .tcemail .slform{ display:flex; gap:8px; }
@@ -509,7 +523,7 @@
       <div class="howrow">
         <div class="howpt"><span class="hi">&#10047;</span><span class="ht">Click any arrangement to swap or add flowers</span></div>
         <div class="howpt"><span class="hi">&#10003;</span><span class="ht">Amounts won’t drop below our florist-tested recipes, so you’ll always have enough</span></div>
-        <div class="howpt"><span class="hi">&#9998;</span><span class="ht">Need something custom? <b>Have us tailor it</b> below</span></div>
+        <div class="howpt"><span class="hi">&#9998;</span><span class="ht">Need something custom? <b>Have a florist fine-tune it</b> below</span></div>
       </div>
     </div>
     <div class="wrap"><div id="resultsMount"></div></div>
@@ -1259,7 +1273,14 @@
         '<div class="tcnote">Flowers are sold by the <b>bunch</b>, not the stem, and spread across all your arrangements. Add to cart to see every bunch itemized. Any extra stems in a bunch are yours to use as needed.</div>'+
         '<div class="tcactions">'+
           '<button class="tccart" id="cartBtn">Add my flowers to cart &#8594;</button>'+
-          '<button class="tcsec" id="tailorBtn">Have us tailor it for you</button>'+
+          '<div class="tc-tailor-wrap" id="tailorWrap">'+
+            '<div class="tc-tailor-row">'+
+              '<button class="tcsec" id="tailorBtn" type="button">Have a florist fine-tune it for free</button>'+
+              '<button class="tc-help" id="tailorHelpBtn" type="button" aria-label="Learn about florist fine-tuning" aria-expanded="false">?</button>'+
+              '<div class="tc-help-pop" id="tailorHelpPop" role="tooltip">Send us what you built. A florist will adjust the amounts, swap flowers, match your colors, or fit it to your budget. It\u2019s free, and nothing is ordered until you say so.</div>'+
+            '</div>'+
+            '<div class="tc-subnote">Free. A florist adjusts your plan before you order.</div>'+
+          '</div>'+
           '<button class="tcsec" id="emailLaterBtn">Email it to myself for later</button>'+
         '</div>'+
         '<div class="tcemail" id="softLead">'+(leadEmail
@@ -1328,6 +1349,15 @@
     if (cb) cb.addEventListener('click', addBuilderFlowersToCart);
     /* === END BLOOM CULTURE INTEGRATION CODE === */
     var tb=document.getElementById('tailorBtn'); if(tb) tb.addEventListener('click',openTailor);
+    var thb=document.getElementById('tailorHelpBtn');
+    if(thb) thb.addEventListener('click',function(e){
+      e.preventDefault(); e.stopPropagation();
+      var wrap=document.getElementById('tailorWrap');
+      if(wrap){
+        var isOn=wrap.classList.toggle('help-on');
+        thb.setAttribute('aria-expanded', isOn ? 'true' : 'false');
+      }
+    });
     document.getElementById('restartBtn').addEventListener('click',restart);
     recompute();
   }
@@ -1348,7 +1378,7 @@
     if(!m){ m=document.createElement('div'); m.className='vgal'; m.id='bcfTailor'; root.appendChild(m); m.addEventListener('click',function(e){ if(e.target===m) m.classList.remove('on'); }); }
     var esc=function(s){ return s.replace(/[&<>]/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;'}[c];}); };
     var sumText=esc(sum.pieces.join('\n').trim()+'\n\nWHOLESALE SHOPPING LIST\n'+sum.shop.join('\n')+'\n\nEstimated total: $'+Math.round(sum.total));
-    m.innerHTML='<div class="vgal-card"><div class="vgal-top"><span class="vgal-title">Have our florists tailor it</span><button type="button" class="vgal-x" id="tlrX">&times;</button></div>'+
+    m.innerHTML='<div class="vgal-card"><div class="vgal-top"><span class="vgal-title">Have a florist fine-tune it</span><button type="button" class="vgal-x" id="tlrX">&times;</button></div>'+
       '<div class="tlr-body">'+
         '<p class="tlr-lead">No need to re-enter your flowers, we’ll receive everything you built. Just share a few details so we can tailor it to your needs.</p>'+
         '<form id="tlrForm">'+
@@ -1725,7 +1755,7 @@
   var _qtrig=root.querySelector('.qstrig');
   if(_qtrig){ _qtrig.addEventListener('click',function(e){ e.stopPropagation(); _qtrig.classList.toggle('on'); }); }
 
-  root.addEventListener('click',function(e){ if(!e.target.closest('.help')) root.querySelectorAll('.help.on').forEach(function(x){ x.classList.remove('on'); }); if(!e.target.closest('.qstrig')){ var t=root.querySelector('.qstrig'); if(t) t.classList.remove('on'); } });
+  root.addEventListener('click',function(e){ if(!e.target.closest('.help')) root.querySelectorAll('.help.on').forEach(function(x){ x.classList.remove('on'); }); if(!e.target.closest('.qstrig')){ var t=root.querySelector('.qstrig'); if(t) t.classList.remove('on'); } if(!e.target.closest('#tailorHelpBtn') && !e.target.closest('#tailorHelpPop')){ var tw=document.getElementById('tailorWrap'), th=document.getElementById('tailorHelpBtn'); if(tw) tw.classList.remove('help-on'); if(th) th.setAttribute('aria-expanded','false'); } });
   setStep(_saved && _saved.qty && Object.keys(_saved.qty).length ? (_saved.step||1) : 1);
 })();
 </script>
