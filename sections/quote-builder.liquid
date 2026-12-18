@@ -347,15 +347,41 @@
   /* sticky bar */
   #bcf-quote .bar{ position:sticky; bottom:0; z-index:50; background:var(--sage-deep); color:var(--cream); box-shadow:0 -8px 24px rgba(44,53,42,.18); }
   #bcf-quote .bar .bin{ max-width:760px; margin:0 auto; padding:13px 22px; display:flex; align-items:center; justify-content:space-between; gap:14px; }
+  #bcf-quote .bar .bmeta{ min-width:0; }
   #bcf-quote .bar .blabel{ font-family:var(--mono); font-size:10px; font-weight:700; letter-spacing:.14em; text-transform:uppercase; color:rgba(247,246,240,.62); }
   #bcf-quote .bar .bnum{ font-family:var(--serif); font-weight:600; font-size:clamp(20px,3.2vw,26px); line-height:1; margin-top:3px; }
   #bcf-quote .bar .bnum .z{ color:rgba(247,246,240,.5); font-size:15px; font-style:italic; font-weight:500; }
   #bcf-quote .bar .bbtns{ display:flex; align-items:center; gap:8px; }
-  #bcf-quote .bar .back{ border:1.5px solid rgba(247,246,240,.28); background:transparent; color:var(--cream); border-radius:999px; padding:13px 18px; font-family:var(--mono); font-weight:700; font-size:12px; letter-spacing:.03em; }
+  #bcf-quote .bar .back{ border:1.5px solid rgba(247,246,240,.28); background:transparent; color:var(--cream); border-radius:999px; padding:13px 18px; font-family:var(--mono); font-weight:700; font-size:12px; letter-spacing:.03em; white-space:nowrap; flex-shrink:0; }
   #bcf-quote .bar .back:hover{ background:rgba(247,246,240,.1); }
-  #bcf-quote .bar .cta{ border:0; border-radius:999px; background:var(--rose); color:#fff; padding:14px 24px; font-family:var(--mono); font-weight:700; font-size:12.5px; letter-spacing:.03em; white-space:nowrap; transition:background .15s, transform .14s; }
+  #bcf-quote .bar .bar-tailor{ display:none; border:1.5px solid rgba(247,246,240,.42); background:transparent; color:var(--cream); border-radius:999px; padding:12px 15px; font-family:var(--mono); font-weight:700; font-size:11.5px; letter-spacing:.03em; white-space:nowrap; flex-shrink:0; transition:background .15s, border-color .15s; }
+  #bcf-quote .bar .bar-tailor:hover{ background:rgba(247,246,240,.12); border-color:var(--cream); }
+  #bcf-quote .bar .cta{ border:0; border-radius:999px; background:var(--rose); color:#fff; padding:14px 24px; font-family:var(--mono); font-weight:700; font-size:12.5px; letter-spacing:.03em; white-space:nowrap; flex-shrink:0; transition:background .15s, transform .14s; }
   #bcf-quote .bar .cta:hover{ background:var(--rose-deep); transform:translateY(-1px); }
   #bcf-quote .bar .cta:disabled{ background:rgba(247,246,240,.18); color:rgba(247,246,240,.5); cursor:not-allowed; transform:none; }
+  #bcf-quote .bar-s3-sub{ display:none; text-align:center; padding:7px 14px 0; font-size:11.5px; color:rgba(247,246,240,.82); border-bottom:1px solid rgba(247,246,240,.1); padding-bottom:6px; }
+  #bcf-quote .bar-s3-sub button{ background:transparent; border:0; padding:0; color:var(--cream); font-family:var(--mono); font-size:11px; font-weight:700; letter-spacing:.02em; text-decoration:underline; text-underline-offset:2px; cursor:pointer; }
+  #bcf-quote.s3.has-items .bar .bar-tailor{ display:inline-block; }
+  @media (max-width:660px){
+    #bcf-quote.s3.has-items .bar .bar-tailor{ display:none; }
+    #bcf-quote.s3.has-items .bar-s3-sub{ display:block; }
+    #bcf-quote.s3.has-items .bar .bin{
+      display:grid;
+      grid-template-columns:1fr auto;
+      grid-template-areas:
+        "total back"
+        "cta cta";
+      align-items:center;
+      gap:8px 12px;
+      padding:9px 14px 11px;
+    }
+    #bcf-quote.s3.has-items .bar .bmeta{ grid-area:total; display:flex; align-items:baseline; gap:8px; flex-wrap:wrap; }
+    #bcf-quote.s3.has-items .bar .blabel{ white-space:nowrap; font-size:9.5px; }
+    #bcf-quote.s3.has-items .bar .bnum{ margin-top:0; font-size:21px; }
+    #bcf-quote.s3.has-items .bar .bbtns{ display:contents; }
+    #bcf-quote.s3.has-items .bar .back{ grid-area:back; padding:7px 13px; font-size:11.5px; }
+    #bcf-quote.s3.has-items .bar #barCartBtn{ grid-area:cta; width:100%; padding:12px 16px; font-size:13px; text-align:center; }
+  }
 
   /* final CTAs */
   #bcf-quote .disc{ font-size:12.5px; line-height:1.6; color:var(--ink-soft); text-align:center; margin:18px auto 0; max-width:580px; }
@@ -491,14 +517,19 @@
 
   <!-- STICKY BAR -->
   <div class="bar">
+    <div class="bar-s3-sub" id="barS3Sub">
+      Need custom tweaks? <button type="button" id="barMobileTailorBtn">Have a florist fine-tune it for free &#8594;</button>
+    </div>
     <div class="bin">
-      <div>
+      <div class="bmeta">
         <div class="blabel" id="barLabel">Your arrangements</div>
         <div class="bnum" id="barNum"><span class="z">Add items to begin</span></div>
       </div>
       <div class="bbtns">
         <button class="back" id="backBtn">&#8592; Back</button>
+        <button class="bar-tailor" id="barTailorBtn" type="button">Fine-tune</button>
         <button class="cta" id="nextBtn" disabled>Next: choose flowers &#8594;</button>
+        <button class="cta" id="barCartBtn" type="button" style="display:none;">Add my flowers to cart &#8594;</button>
       </div>
     </div>
   </div>
@@ -1054,6 +1085,89 @@
     attach();
   }
 
+  var isAddingToCart = false;
+  function setCartButtonsState(busy) {
+    isAddingToCart = busy;
+    var btns = [document.getElementById('cartBtn'), document.getElementById('barCartBtn')];
+    btns.forEach(function(b) {
+      if (!b) return;
+      b.disabled = busy;
+      b.innerHTML = busy ? 'Adding to cart...' : 'Add my flowers to cart &#8594;';
+    });
+  }
+
+  function addBuilderFlowersToCart() {
+    if (isAddingToCart) return;
+    var sumData = buildSummary();
+    trackGA4Event('byop_click_add_to_cart', { event_category: 'BYOP Builder', quote_value: sumData.total || 0 });
+    setCartButtonsState(true);
+
+    var demand={}, order=[];
+    selectedPieces().forEach(function(p){ var mult=(p.mult||1)*p.qty; p.recipe.forEach(function(sl,i){ if(isOpt(sl) && removed[p.id]&&removed[p.id][i])return; var fl=slotFlower(p,i); var pr=prod(fl); if(!pr)return; var u=amounts[p.id][i]; var bu=sl[2]==='b'?u:u/pr.stems; if(!demand[fl]){demand[fl]={bu:0};order.push(fl);} demand[fl].bu+=bu*mult; }); (additions[p.id]||[]).forEach(function(a){ var pr=prod(a.name); if(!pr)return; var bu=a.unit==='b'?a.amt:a.amt/pr.stems; if(!demand[a.name]){demand[a.name]={bu:0};order.push(a.name);} demand[a.name].bu+=bu*mult; }); });
+    alacarte.forEach(function(a){ var pr=prod(a.name); if(!pr)return; if(!demand[a.name]){demand[a.name]={bu:0};order.push(a.name);} demand[a.name].bu+=a.bunches; });
+
+    var itemsToAdd = [];
+    order.forEach(function(fl){
+      var b = Math.max(1, Math.ceil(demand[fl].bu - 1e-9));
+      var gid = window.BCF_VARIANT_IDS && window.BCF_VARIANT_IDS[fl];
+      if(!gid) return;
+      var numId = parseInt(gid.split('/').pop(), 10);
+      if(!numId) return;
+      itemsToAdd.push({ id: numId, quantity: b, properties: { '_bcf_source': 'builder', '_bcf_recommended_qty': b } });
+    });
+
+    if(!itemsToAdd.length) {
+      setCartButtonsState(false);
+      return;
+    }
+
+    var summaryText = buildSummary().pieces.join('\n');
+
+    fetch('/cart.js')
+      .then(function(res){ return res.json(); })
+      .then(function(cart) {
+        var updates = {};
+        var oldFound = false;
+        (cart.items || []).forEach(function(item) {
+          if (item.properties && item.properties['_bcf_source'] === 'builder') {
+            updates[item.key] = 0;
+            oldFound = true;
+          }
+        });
+
+        var clearPromise = Promise.resolve();
+        if (oldFound) {
+          clearPromise = fetch('/cart/update.js', {
+            method: 'POST',
+            headers: { 'Content-Type': 'application/json' },
+            body: JSON.stringify({ updates: updates })
+          });
+        }
+
+        return clearPromise.then(function() {
+          return fetch('/cart/update.js', {
+            method: 'POST',
+            headers: { 'Content-Type': 'application/json' },
+            body: JSON.stringify({ note: 'Your cart is based on the recommended quantities from your Build Your Own Package recipes, designed to give you enough flowers for the arrangements you built. If you reduce any quantities, we can\u0027t be held responsible for shortfalls.', attributes: { 'DIY Recipe Plan': summaryText } })
+          });
+        });
+      })
+      .then(function() {
+        return fetch('/cart/add.js', {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({ items: itemsToAdd })
+        });
+      })
+      .then(function() {
+        window.location.href = '/cart';
+      })
+      .catch(function(err) {
+        console.error('[BCF] Cart error:', err);
+        setCartButtonsState(false);
+      });
+  }
+
   /* ---------------- STEP 3: recipes ---------------- */
   function pieceFlowerForSlot(p, role, roleIndex){
     var arr=palette[role]||[];
@@ -1211,81 +1325,7 @@
     bindLeadForm();
     /* === BLOOM CULTURE INTEGRATION CODE — DO NOT OVERWRITE === */
     var cb = document.getElementById('cartBtn');
-    if (cb) cb.addEventListener('click', function() {
-      var btn = this;
-      if (btn.disabled) return;
-      var sumData = buildSummary();
-      trackGA4Event('byop_click_add_to_cart', { event_category: 'BYOP Builder', quote_value: sumData.total || 0 });
-      btn.disabled = true;
-      btn.innerHTML = 'Adding to cart...';
-
-      var demand={}, order=[];
-      selectedPieces().forEach(function(p){ var mult=(p.mult||1)*p.qty; p.recipe.forEach(function(sl,i){ if(isOpt(sl) && removed[p.id]&&removed[p.id][i])return; var fl=slotFlower(p,i); var pr=prod(fl); if(!pr)return; var u=amounts[p.id][i]; var bu=sl[2]==='b'?u:u/pr.stems; if(!demand[fl]){demand[fl]={bu:0};order.push(fl);} demand[fl].bu+=bu*mult; }); (additions[p.id]||[]).forEach(function(a){ var pr=prod(a.name); if(!pr)return; var bu=a.unit==='b'?a.amt:a.amt/pr.stems; if(!demand[a.name]){demand[a.name]={bu:0};order.push(a.name);} demand[a.name].bu+=bu*mult; }); });
-      alacarte.forEach(function(a){ var pr=prod(a.name); if(!pr)return; if(!demand[a.name]){demand[a.name]={bu:0};order.push(a.name);} demand[a.name].bu+=a.bunches; });
-      
-      var itemsToAdd = [];
-      order.forEach(function(fl){ 
-        var b = Math.max(1, Math.ceil(demand[fl].bu - 1e-9)); 
-        var gid = window.BCF_VARIANT_IDS && window.BCF_VARIANT_IDS[fl];
-        if(!gid) return;
-        var numId = parseInt(gid.split('/').pop(), 10);
-        if(!numId) return;
-        itemsToAdd.push({ id: numId, quantity: b, properties: { '_bcf_source': 'builder', '_bcf_recommended_qty': b } });
-      });
-
-      if(!itemsToAdd.length) {
-        btn.disabled = false;
-        btn.innerHTML = 'Add my flowers to cart &#8594;';
-        return;
-      }
-
-      var summaryText = buildSummary().pieces.join('\n');
-
-      fetch('/cart.js')
-        .then(function(res){ return res.json(); })
-        .then(function(cart) {
-          var updates = {};
-          var oldFound = false;
-          (cart.items || []).forEach(function(item) {
-            if (item.properties && item.properties['_bcf_source'] === 'builder') {
-              updates[item.key] = 0;
-              oldFound = true;
-            }
-          });
-
-          var clearPromise = Promise.resolve();
-          if (oldFound) {
-            clearPromise = fetch('/cart/update.js', {
-              method: 'POST',
-              headers: { 'Content-Type': 'application/json' },
-              body: JSON.stringify({ updates: updates })
-            });
-          }
-
-          return clearPromise.then(function() {
-            return fetch('/cart/update.js', {
-              method: 'POST',
-              headers: { 'Content-Type': 'application/json' },
-              body: JSON.stringify({ note: 'Your cart is based on the recommended quantities from your Build Your Own Package recipes, designed to give you enough flowers for the arrangements you built. If you reduce any quantities, we can\u0027t be held responsible for shortfalls.', attributes: { 'DIY Recipe Plan': summaryText } })
-            });
-          });
-        })
-        .then(function() {
-          return fetch('/cart/add.js', {
-            method: 'POST',
-            headers: { 'Content-Type': 'application/json' },
-            body: JSON.stringify({ items: itemsToAdd })
-          });
-        })
-        .then(function() {
-          window.location.href = '/cart';
-        })
-        .catch(function(err) {
-          console.error('[BCF] Cart error:', err);
-          btn.disabled = false;
-          btn.innerHTML = 'Add my flowers to cart &#8594;';
-        });
-    });
+    if (cb) cb.addEventListener('click', addBuilderFlowersToCart);
     /* === END BLOOM CULTURE INTEGRATION CODE === */
     var tb=document.getElementById('tailorBtn'); if(tb) tb.addEventListener('click',openTailor);
     document.getElementById('restartBtn').addEventListener('click',restart);
@@ -1579,6 +1619,13 @@
   }
 
   /* ---------------- nav ---------------- */
+  function syncStep3BarState() {
+    var hasItems = selectedPieces().length > 0;
+    root.classList.toggle('has-items', hasItems);
+    var barCart = document.getElementById('barCartBtn');
+    if (barCart) barCart.style.display = (step === 3 && hasItems) ? 'inline-block' : 'none';
+  }
+
   function setStep(n){
     step=n; maxReached=Math.max(maxReached,n); root.classList.remove('s2','s3');
     if(n===2) root.classList.add('s2');
@@ -1594,6 +1641,7 @@
     else if(n===2){ renderPalette(); next.textContent='Next: see recipes \u2192'; document.getElementById('barNum').innerHTML='<span class="z">Pick your flowers</span>'; document.getElementById('barLabel').textContent='Step 2 of 3'; updatePaletteBar(); }
     else if(n===3){ renderResults(); next.style.display='none'; }
     if(n<3) next.style.display='inline-block';
+    syncStep3BarState();
     try{ root.scrollIntoView({block:'start'}); }catch(e){}
     saveState();
 
@@ -1644,6 +1692,12 @@
 
   document.getElementById('nextBtn').addEventListener('click',function(){ if(this.disabled) return; setStep(Math.min(3,step+1)); });
   document.getElementById('backBtn').addEventListener('click',function(){ if(step>1){ setStep(Math.max(1,step-1)); } else { history.back(); } });
+  var barCartEl = document.getElementById('barCartBtn');
+  if (barCartEl) barCartEl.addEventListener('click', addBuilderFlowersToCart);
+  var barTailorEl = document.getElementById('barTailorBtn');
+  if (barTailorEl) barTailorEl.addEventListener('click', openTailor);
+  var barMobileTailorEl = document.getElementById('barMobileTailorBtn');
+  if (barMobileTailorEl) barMobileTailorEl.addEventListener('click', openTailor);
   root.querySelectorAll('.stepdot').forEach(function(d){ d.addEventListener('click',function(){
     var target=+d.getAttribute('data-step');
     var hasPieces=false; selectedPieces().forEach(function(p){ if(p.qty>0) hasPieces=true; });
