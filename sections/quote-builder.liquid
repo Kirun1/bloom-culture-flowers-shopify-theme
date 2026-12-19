@@ -457,6 +457,52 @@
     #bcf-quote .slot .optbadge{ display:none; }
   }
   @media print{ #bcf-quote .bar, #bcf-quote .ctas, #bcf-quote .endfoot, #bcf-quote .qphoto, #bcf-quote .steps{ display:none !important; } }
+
+  /* Builder page only: hide Shopify Inbox chat widget and lift Accessibility Assistant above sticky bar */
+  shopify-chat,
+  #ShopifyChat,
+  #shopify-chat {
+    display: none !important;
+    visibility: hidden !important;
+    pointer-events: none !important;
+  }
+  html .aa-cc-body-fix-compliance-part.aa-cc-bottom-left,
+  html .aa-cc-body-fix-compliance-part.aa-mm-cc-bottom-left {
+    bottom: 84px !important;
+    top: auto !important;
+  }
+  html #aa-cc-fix-icon-body,
+  html #aa-cc-fix-icon-body:hover,
+  html #aa-cc-fix-icon-body:focus {
+    bottom: 84px !important;
+    left: 10px !important;
+    top: auto !important;
+  }
+  @media (max-width: 660px) {
+    html .aa-cc-body-fix-compliance-part.aa-cc-bottom-left,
+    html .aa-cc-body-fix-compliance-part.aa-mm-cc-bottom-left,
+    html #aa-cc-fix-icon-body,
+    html #aa-cc-fix-icon-body:hover,
+    html #aa-cc-fix-icon-body:focus {
+      bottom: 92px !important;
+    }
+    html.bcf-s3-bar .aa-cc-body-fix-compliance-part.aa-cc-bottom-left,
+    html.bcf-s3-bar .aa-cc-body-fix-compliance-part.aa-mm-cc-bottom-left {
+      bottom: 150px !important;
+    }
+    html.bcf-s3-bar #aa-cc-fix-icon-body,
+    html.bcf-s3-bar #aa-cc-fix-icon-body:hover,
+    html.bcf-s3-bar #aa-cc-fix-icon-body:focus {
+      bottom: 150px !important;
+    }
+    html #aa-cc-fix-icon-body,
+    html #aa-cc-fix-icon-body:hover,
+    html #aa-cc-fix-icon-body:focus {
+      left: 6px !important;
+      transform: scale(0.82);
+      transform-origin: bottom left;
+    }
+  }
 </style>
 
 <div id="bcf-quote">
@@ -1652,6 +1698,7 @@
   function syncStep3BarState() {
     var hasItems = selectedPieces().length > 0;
     root.classList.toggle('has-items', hasItems);
+    document.documentElement.classList.toggle('bcf-s3-bar', step === 3 && hasItems);
     var barCart = document.getElementById('barCartBtn');
     if (barCart) barCart.style.display = (step === 3 && hasItems) ? 'inline-block' : 'none';
   }
