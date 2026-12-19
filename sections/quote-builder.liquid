@@ -506,7 +506,14 @@
 </style>
 
 <div id="bcf-quote">
-  <div class="qphoto"><img src="https://cdn.shopify.com/s/files/1/0750/7984/4147/files/Bloom_Culture_LLAYTON-25.webp?v=1781888719" alt="Bloom Culture wedding flowers" /></div>
+  {%- assign bcf_default_banner = 'https://cdn.shopify.com/s/files/1/0750/7984/4147/files/Bloom_Culture_LLAYTON-25.webp?v=1781888719' -%}
+  <div class="qphoto">
+    {%- if section.settings.banner_image != blank -%}
+      <img src="{{ section.settings.banner_image | image_url: width: 2000 }}" alt="{{ section.settings.banner_alt | default: 'Bloom Culture wedding flowers' | escape }}" />
+    {%- else -%}
+      <img src="{{ bcf_default_banner }}" alt="{{ section.settings.banner_alt | default: 'Bloom Culture wedding flowers' | escape }}" />
+    {%- endif -%}
+  </div>
 
   <div class="steps" id="stepbar">
     <div class="stepdot on" data-step="1"><span class="n">1</span><span class="lbl">Pick arrangements</span></div>
@@ -519,8 +526,8 @@
   <!-- STEP 1 -->
   <div class="builder">
     <div class="intro">
-      <h1>Let's build your <em>wedding flower package</em></h1>
-      <p>Pick what you need, choose your colors and flowers, and get your recipes and total in one place.</p>
+      <h1>{{ section.settings.step1_headline | default: "Let's build your <em>wedding flower package</em>" }}</h1>
+      <p>{{ section.settings.step1_subtext | default: 'Pick what you need, choose your colors and flowers, and get your recipes and total in one place.' }}</p>
     </div>
     <div class="wrap">
       <div class="qstart">
@@ -545,7 +552,7 @@
           </span>
         </span>
       </div>
-      <div class="savenote"><span class="floret">&#10047;</span> Saves as you go, come back any time.</div>
+      <div class="savenote"><span class="floret">&#10047;</span> {{ section.settings.step1_save_note | default: 'Saves as you go, come back any time.' }}</div>
       <div class="sections" id="sections"></div>
     </div>
   </div>
@@ -554,8 +561,8 @@
   <div class="palette">
     <div class="intro">
       <div class="kick"><span class="floret">&#10047;</span> Step 2</div>
-      <h1>Choose your <em>flowers</em></h1>
-      <p>Pick your palette once and it flows into every arrangement. You can fine-tune each one next.</p>
+      <h1>{{ section.settings.step2_headline | default: 'Choose your <em>flowers</em>' }}</h1>
+      <p>{{ section.settings.step2_subtext | default: 'Pick your palette once and it flows into every arrangement. You can fine-tune each one next.' }}</p>
     </div>
     <div class="wrap"><div id="paletteMount"></div></div>
   </div>
@@ -564,8 +571,8 @@
   <div class="results">
     <div class="intro">
       <div class="kick"><span class="floret">&#10047;</span> Step 3</div>
-      <h1>Your recipes &amp; quote</h1>
-      <p>Your recipes are done for you.<br />Tweak anything you want, or leave them just as they are.</p>
+      <h1>{{ section.settings.step3_headline | default: 'Your recipes &amp; quote' }}</h1>
+      <p>{{ section.settings.step3_subtext | default: "Your recipes are done for you.\nTweak anything you want, or leave them just as they are." | newline_to_br }}</p>
       <div class="howrow">
         <div class="howpt"><span class="hi">&#10047;</span><span class="ht">Click any arrangement to swap or add flowers</span></div>
         <div class="howpt"><span class="hi">&#10003;</span><span class="ht">Amounts won’t drop below our florist-tested recipes, so you’ll always have enough</span></div>
@@ -578,7 +585,7 @@
   <!-- STICKY BAR -->
   <div class="bar">
     <div class="bar-s3-sub" id="barS3Sub">
-      Need custom tweaks? <button type="button" id="barMobileTailorBtn">Have a florist fine-tune it for free &#8594;</button>
+      Need custom tweaks? <button type="button" id="barMobileTailorBtn">{{ section.settings.tailor_mobile_link_label | default: 'Have a florist fine-tune it for free →' }}</button>
     </div>
     <div class="bin">
       <div class="bmeta">
@@ -586,14 +593,31 @@
         <div class="bnum" id="barNum"><span class="z">Add items to begin</span></div>
       </div>
       <div class="bbtns">
-        <button class="back" id="backBtn">&#8592; Back</button>
-        <button class="bar-tailor" id="barTailorBtn" type="button">Fine-tune</button>
-        <button class="cta" id="nextBtn" disabled>Next: choose flowers &#8594;</button>
-        <button class="cta" id="barCartBtn" type="button" style="display:none;">Add my flowers to cart &#8594;</button>
+        <button class="back" id="backBtn">{{ section.settings.back_btn_label | default: '← Back' }}</button>
+        <button class="bar-tailor" id="barTailorBtn" type="button">{{ section.settings.tailor_bar_btn_label | default: 'Fine-tune' }}</button>
+        <button class="cta" id="nextBtn" disabled>{{ section.settings.step1_next_btn | default: 'Next: choose flowers →' }}</button>
+        <button class="cta" id="barCartBtn" type="button" style="display:none;">{{ section.settings.add_to_cart_btn_label | default: 'Add my flowers to cart →' }}</button>
       </div>
     </div>
   </div>
 </div>
+
+<script type="application/json" id="bcf-copy-json">
+{
+  "step1NextBtn": {{ section.settings.step1_next_btn | default: 'Next: choose flowers →' | json }},
+  "step2NextBtn": {{ section.settings.step2_next_btn | default: 'Next: see recipes →' | json }},
+  "backBtnLabel": {{ section.settings.back_btn_label | default: '← Back' | json }},
+  "addToCartBtnLabel": {{ section.settings.add_to_cart_btn_label | default: 'Add my flowers to cart →' | json }},
+  "tailorBtnLabel": {{ section.settings.tailor_btn_label | default: 'Have a florist fine-tune it for free' | json }},
+  "tailorBarBtnLabel": {{ section.settings.tailor_bar_btn_label | default: 'Fine-tune' | json }},
+  "tailorMobileLinkLabel": {{ section.settings.tailor_mobile_link_label | default: 'Have a florist fine-tune it for free →' | json }},
+  "tailorHelpText": {{ section.settings.tailor_help_text | default: 'Send us what you built. A florist will adjust the amounts, swap flowers, match your colors, or fit it to your budget. It’s free, and nothing is ordered until you say so.' | json }},
+  "tailorSubnoteText": {{ section.settings.tailor_subnote_text | default: 'Free. A florist adjusts your plan before you order.' | json }},
+  "tailorModalTitle": {{ section.settings.tailor_modal_title | default: 'Have a florist fine-tune it' | json }},
+  "tailorModalIntro": {{ section.settings.tailor_modal_intro | default: 'No need to re-enter your flowers, we’ll receive everything you built. Just share a few details so we can tailor it to your needs.' | json }},
+  "emailLaterBtnLabel": {{ section.settings.email_later_btn_label | default: 'Email it to myself for later' | json }}
+}
+</script>
 
 
 
@@ -806,6 +830,39 @@
   var maxReached = 1;
   var _ga4EventsFired = { started: false, step1: false, step2: false, step3: false };
 
+  /* Theme Editor customizable copy */
+  var COPY = {
+    step1NextBtn: 'Next: choose flowers \u2192',
+    step2NextBtn: 'Next: see recipes \u2192',
+    backBtnLabel: '\u2190 Back',
+    addToCartBtnLabel: 'Add my flowers to cart \u2192',
+    tailorBtnLabel: 'Have a florist fine-tune it for free',
+    tailorBarBtnLabel: 'Fine-tune',
+    tailorMobileLinkLabel: 'Have a florist fine-tune it for free \u2192',
+    tailorHelpText: 'Send us what you built. A florist will adjust the amounts, swap flowers, match your colors, or fit it to your budget. It\u2019s free, and nothing is ordered until you say so.',
+    tailorSubnoteText: 'Free. A florist adjusts your plan before you order.',
+    tailorModalTitle: 'Have a florist fine-tune it',
+    tailorModalIntro: 'No need to re-enter your flowers, we\u2019ll receive everything you built. Just share a few details so we can tailor it to your needs.',
+    emailLaterBtnLabel: 'Email it to myself for later'
+  };
+  try {
+    var _copyEl = document.getElementById('bcf-copy-json');
+    if (_copyEl && _copyEl.textContent) {
+      var _parsedCopy = JSON.parse(_copyEl.textContent);
+      Object.keys(_parsedCopy).forEach(function(k) {
+        if (typeof _parsedCopy[k] === 'string' && _parsedCopy[k].trim()) {
+          COPY[k] = _parsedCopy[k];
+        }
+      });
+    }
+  } catch (e) {}
+
+  function escHtml(s) {
+    return String(s == null ? '' : s).replace(/[&<>"']/g, function(c) {
+      return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c];
+    });
+  }
+
   function trackGA4Event(eventName, params) {
     params = params || {};
     try {
@@ -878,24 +935,51 @@
   function saveState(){
     try{
       var qty={}; CATS.forEach(function(c){ c.pieces.forEach(function(p){ if(p.qty>0) qty[p.id]=p.qty; }); });
-      var data = JSON.stringify({ step:step, qty:qty, palette:palette, touched:touched, amounts:amounts, removed:removed, overrides:overrides, additions:additions, alacarte:alacarte, leadEmail:leadEmail, leadName:leadName });
-      try { localStorage.setItem(SKEY, data); } catch(e) { sessionStorage.setItem(SKEY, data); }
+      var data = JSON.stringify({ step:step, maxReached:maxReached, qty:qty, palette:palette, touched:touched, amounts:amounts, removed:removed, overrides:overrides, openArrs:openArrs, closedCats:closedCats, additions:additions, alacarte:alacarte, leadEmail:leadEmail, leadName:leadName, savedAt:Date.now() });
+      try { localStorage.setItem(SKEY, data); } catch(e) {}
+      try { sessionStorage.setItem(SKEY, data); } catch(e) {}
     }catch(e){}
+  }
+  function parseSavedState(raw){
+    if(!raw) return null;
+    try{
+      var s=JSON.parse(raw);
+      if(!s||typeof s!=='object') return null;
+      var hasQty=s.qty && typeof s.qty==='object' && Object.keys(s.qty).length>0;
+      var hasAlc=Array.isArray(s.alacarte) && s.alacarte.length>0;
+      if(!hasQty && !hasAlc) return null;
+      return s;
+    }catch(e){ return null; }
   }
   function loadState(){
     try{
-      var raw;
-      try { raw = localStorage.getItem(SKEY); } catch(e){}
-      if(!raw) { try { raw = sessionStorage.getItem(SKEY); } catch(e){} }
-      if(!raw) return null;
-      var s=JSON.parse(raw); if(!s||!s.qty) return null;
-      CATS.forEach(function(c){ c.pieces.forEach(function(p){ p.qty=s.qty[p.id]||0; }); });
-      palette=s.palette||{}; touched=s.touched||{}; amounts=s.amounts||{}; removed=s.removed||{}; overrides=s.overrides||{}; additions=s.additions||{}; alacarte=s.alacarte||[]; leadEmail=s.leadEmail||null; leadName=s.leadName||null;
+      var rawL=null, rawS=null;
+      try { rawL = localStorage.getItem(SKEY); } catch(e){}
+      try { rawS = sessionStorage.getItem(SKEY); } catch(e){}
+      var sL = parseSavedState(rawL);
+      var sS = parseSavedState(rawS);
+      var s = null;
+      if (sL && sS) {
+        s = ((sS.savedAt || 0) > (sL.savedAt || 0)) ? sS : sL;
+      } else {
+        s = sL || sS;
+      }
+      if(!s) return null;
+      CATS.forEach(function(c){ c.pieces.forEach(function(p){ p.qty=(s.qty&&s.qty[p.id])||0; }); });
+      palette=s.palette||{}; touched=s.touched||{}; amounts=s.amounts||{}; removed=s.removed||{}; overrides=s.overrides||{}; openArrs=s.openArrs||{}; closedCats=s.closedCats||{}; additions=s.additions||{}; alacarte=s.alacarte||[]; leadEmail=s.leadEmail||null; leadName=s.leadName||null;
+      maxReached=Math.max(1, parseInt(s.maxReached, 10) || parseInt(s.step, 10) || 1);
       return s;
     }catch(e){ return null; }
   }
   document.addEventListener('visibilitychange', function(){
     if (document.visibilityState === 'hidden') saveState();
+  });
+  window.addEventListener('pagehide', saveState);
+  window.addEventListener('beforeunload', saveState);
+  window.addEventListener('pageshow', function(e){
+    if (e.persisted && typeof syncStep3BarState === 'function') {
+      syncStep3BarState();
+    }
   });
   function refreshCounts(){
     CATS.forEach(function(c){ var n=0; c.pieces.forEach(function(x){ n+=x.qty; }); var el=root.querySelector('[data-seccount="'+c.id+'"]'); if(el){ el.textContent=n?n+' selected':''; el.classList.toggle('on',n>0); } });
@@ -1152,13 +1236,18 @@
     btns.forEach(function(b) {
       if (!b) return;
       b.disabled = busy;
-      b.innerHTML = busy ? 'Adding to cart...' : 'Add my flowers to cart &#8594;';
+      if (busy) {
+        b.textContent = 'Adding to cart...';
+      } else {
+        b.textContent = COPY.addToCartBtnLabel;
+      }
     });
   }
 
   function addBuilderFlowersToCart() {
     if (isAddingToCart) return;
     var sumData = buildSummary();
+    saveState();
     trackGA4Event('byop_click_add_to_cart', { event_category: 'BYOP Builder', quote_value: sumData.total || 0 });
     setCartButtonsState(true);
 
@@ -1318,16 +1407,16 @@
         '<div class="tcmeta" id="totalMeta"></div>'+
         '<div class="tcnote">Flowers are sold by the <b>bunch</b>, not the stem, and spread across all your arrangements. Add to cart to see every bunch itemized. Any extra stems in a bunch are yours to use as needed.</div>'+
         '<div class="tcactions">'+
-          '<button class="tccart" id="cartBtn">Add my flowers to cart &#8594;</button>'+
+          '<button class="tccart" id="cartBtn">'+escHtml(COPY.addToCartBtnLabel)+'</button>'+
           '<div class="tc-tailor-wrap" id="tailorWrap">'+
             '<div class="tc-tailor-row">'+
-              '<button class="tcsec" id="tailorBtn" type="button">Have a florist fine-tune it for free</button>'+
+              '<button class="tcsec" id="tailorBtn" type="button">'+escHtml(COPY.tailorBtnLabel)+'</button>'+
               '<button class="tc-help" id="tailorHelpBtn" type="button" aria-label="Learn about florist fine-tuning" aria-expanded="false">?</button>'+
-              '<div class="tc-help-pop" id="tailorHelpPop" role="tooltip">Send us what you built. A florist will adjust the amounts, swap flowers, match your colors, or fit it to your budget. It\u2019s free, and nothing is ordered until you say so.</div>'+
+              '<div class="tc-help-pop" id="tailorHelpPop" role="tooltip">'+escHtml(COPY.tailorHelpText)+'</div>'+
             '</div>'+
-            '<div class="tc-subnote">Free. A florist adjusts your plan before you order.</div>'+
+            '<div class="tc-subnote">'+escHtml(COPY.tailorSubnoteText)+'</div>'+
           '</div>'+
-          '<button class="tcsec" id="emailLaterBtn">Email it to myself for later</button>'+
+          '<button class="tcsec" id="emailLaterBtn">'+escHtml(COPY.emailLaterBtnLabel)+'</button>'+
         '</div>'+
         '<div class="tcemail" id="softLead">'+(leadEmail
           ? '<span class="slok">&#10003; Sent to '+leadEmail+'. It’s in your inbox, ready when you are.</span>'
@@ -1344,8 +1433,8 @@
     mount.querySelectorAll('[data-rm]').forEach(function(b){ b.addEventListener('click',function(){ var k=b.getAttribute('data-rm').split('|'); removed[k[0]][+k[1]]=true; renderResults(); }); });
     mount.querySelectorAll('[data-add]').forEach(function(b){ b.addEventListener('click',function(){ var k=b.getAttribute('data-add').split('|'); delete removed[k[0]][+k[1]]; renderResults(); }); });
     mount.querySelectorAll('[data-rp]').forEach(function(b){ b.addEventListener('click',function(){ var k=b.getAttribute('data-rp').split('|'); var p=byId[k[0]]; openGallery(p.recipe[+k[1]][0], +k[1], k[0]); }); });
-    mount.querySelectorAll('[data-arrtoggle]').forEach(function(b){ b.addEventListener('click',function(){ var id=b.getAttribute('data-arrtoggle'); if(openArrs[id]){ delete openArrs[id]; } else { openArrs[id]=true; } b.closest('.arr').classList.toggle('open'); }); });
-    mount.querySelectorAll('[data-cattoggle]').forEach(function(b){ b.addEventListener('click',function(){ var id=b.getAttribute('data-cattoggle'); if(closedCats[id]){ delete closedCats[id]; } else { closedCats[id]=true; } b.closest('.rescat').classList.toggle('open'); }); });
+    mount.querySelectorAll('[data-arrtoggle]').forEach(function(b){ b.addEventListener('click',function(){ var id=b.getAttribute('data-arrtoggle'); if(openArrs[id]){ delete openArrs[id]; } else { openArrs[id]=true; } b.closest('.arr').classList.toggle('open'); saveState(); }); });
+    mount.querySelectorAll('[data-cattoggle]').forEach(function(b){ b.addEventListener('click',function(){ var id=b.getAttribute('data-cattoggle'); if(closedCats[id]){ delete closedCats[id]; } else { closedCats[id]=true; } b.closest('.rescat').classList.toggle('open'); saveState(); }); });
     mount.querySelectorAll('[data-addflower]').forEach(function(b){ b.addEventListener('click',function(){ openGalleryAdd(b.getAttribute('data-addflower')); }); });
     mount.querySelectorAll('[data-arp]').forEach(function(b){ b.addEventListener('click',function(){ var k=b.getAttribute('data-arp').split('|'); openGalleryChangeAdd(k[0], +k[1]); }); });
     mount.querySelectorAll('[data-adrm]').forEach(function(b){ b.addEventListener('click',function(){ var k=b.getAttribute('data-adrm').split('|'); additions[k[0]].splice(+k[1],1); renderResults(); saveState(); }); });
@@ -1422,11 +1511,10 @@
     var sum=buildSummary(); if(!sum.pieces.length) return;
     var m=document.getElementById('bcfTailor');
     if(!m){ m=document.createElement('div'); m.className='vgal'; m.id='bcfTailor'; root.appendChild(m); m.addEventListener('click',function(e){ if(e.target===m) m.classList.remove('on'); }); }
-    var esc=function(s){ return s.replace(/[&<>]/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;'}[c];}); };
-    var sumText=esc(sum.pieces.join('\n').trim()+'\n\nWHOLESALE SHOPPING LIST\n'+sum.shop.join('\n')+'\n\nEstimated total: $'+Math.round(sum.total));
-    m.innerHTML='<div class="vgal-card"><div class="vgal-top"><span class="vgal-title">Have a florist fine-tune it</span><button type="button" class="vgal-x" id="tlrX">&times;</button></div>'+
+    var sumText=escHtml(sum.pieces.join('\n').trim()+'\n\nWHOLESALE SHOPPING LIST\n'+sum.shop.join('\n')+'\n\nEstimated total: $'+Math.round(sum.total));
+    m.innerHTML='<div class="vgal-card"><div class="vgal-top"><span class="vgal-title">'+escHtml(COPY.tailorModalTitle)+'</span><button type="button" class="vgal-x" id="tlrX">&times;</button></div>'+
       '<div class="tlr-body">'+
-        '<p class="tlr-lead">No need to re-enter your flowers, we’ll receive everything you built. Just share a few details so we can tailor it to your needs.</p>'+
+        '<p class="tlr-lead">'+escHtml(COPY.tailorModalIntro)+'</p>'+
         '<form id="tlrForm">'+
           '<div class="tlr-grid">'+
             '<label class="tlr-f"><span>Your name *</span><input id="tlrName" type="text" required autocomplete="name" /></label>'+
@@ -1714,8 +1802,8 @@
     });
     document.getElementById('backBtn').style.display = 'inline-block';
     var next=document.getElementById('nextBtn');
-    if(n===1){ next.textContent='Next: choose flowers \u2192'; updateBar(); }
-    else if(n===2){ renderPalette(); next.textContent='Next: see recipes \u2192'; document.getElementById('barNum').innerHTML='<span class="z">Pick your flowers</span>'; document.getElementById('barLabel').textContent='Step 2 of 3'; updatePaletteBar(); }
+    if(n===1){ next.textContent=COPY.step1NextBtn; updateBar(); }
+    else if(n===2){ renderPalette(); next.textContent=COPY.step2NextBtn; document.getElementById('barNum').innerHTML='<span class="z">Pick your flowers</span>'; document.getElementById('barLabel').textContent='Step 2 of 3'; updatePaletteBar(); }
     else if(n===3){ renderResults(); next.style.display='none'; }
     if(n<3) next.style.display='inline-block';
     syncStep3BarState();
@@ -1803,14 +1891,161 @@
   if(_qtrig){ _qtrig.addEventListener('click',function(e){ e.stopPropagation(); _qtrig.classList.toggle('on'); }); }
 
   root.addEventListener('click',function(e){ if(!e.target.closest('.help')) root.querySelectorAll('.help.on').forEach(function(x){ x.classList.remove('on'); }); if(!e.target.closest('.qstrig')){ var t=root.querySelector('.qstrig'); if(t) t.classList.remove('on'); } if(!e.target.closest('#tailorHelpBtn') && !e.target.closest('#tailorHelpPop')){ var tw=document.getElementById('tailorWrap'), th=document.getElementById('tailorHelpBtn'); if(tw) tw.classList.remove('help-on'); if(th) th.setAttribute('aria-expanded','false'); } });
-  setStep(_saved && _saved.qty && Object.keys(_saved.qty).length ? (_saved.step||1) : 1);
+  setStep(_saved ? (_saved.step||1) : 1);
 })();
 </script>
 
 {% schema %}
 {
   "name": "DIY Quote Builder",
-  "settings": [],
+  "settings": [
+    {
+      "type": "header",
+      "content": "Banner Photo"
+    },
+    {
+      "type": "image_picker",
+      "id": "banner_image",
+      "label": "Banner photo",
+      "info": "Leave blank to keep the default builder banner image."
+    },
+    {
+      "type": "text",
+      "id": "banner_alt",
+      "label": "Banner photo alt text",
+      "default": "Bloom Culture wedding flowers"
+    },
+    {
+      "type": "header",
+      "content": "Step 1 — Pick Arrangements"
+    },
+    {
+      "type": "inline_richtext",
+      "id": "step1_headline",
+      "label": "Step 1 headline",
+      "default": "Let's build your <em>wedding flower package</em>"
+    },
+    {
+      "type": "textarea",
+      "id": "step1_subtext",
+      "label": "Step 1 sentence under headline",
+      "default": "Pick what you need, choose your colors and flowers, and get your recipes and total in one place."
+    },
+    {
+      "type": "text",
+      "id": "step1_save_note",
+      "label": "Step 1 save note",
+      "default": "Saves as you go, come back any time."
+    },
+    {
+      "type": "text",
+      "id": "step1_next_btn",
+      "label": "Step 1 Next button label",
+      "default": "Next: choose flowers →"
+    },
+    {
+      "type": "header",
+      "content": "Step 2 — Your Flowers"
+    },
+    {
+      "type": "inline_richtext",
+      "id": "step2_headline",
+      "label": "Step 2 headline",
+      "default": "Choose your <em>flowers</em>"
+    },
+    {
+      "type": "textarea",
+      "id": "step2_subtext",
+      "label": "Step 2 sentence under headline",
+      "default": "Pick your palette once and it flows into every arrangement. You can fine-tune each one next."
+    },
+    {
+      "type": "text",
+      "id": "step2_next_btn",
+      "label": "Step 2 Next button label",
+      "default": "Next: see recipes →"
+    },
+    {
+      "type": "header",
+      "content": "Step 3 — Your Recipes & Quote"
+    },
+    {
+      "type": "inline_richtext",
+      "id": "step3_headline",
+      "label": "Step 3 headline",
+      "default": "Your recipes & quote"
+    },
+    {
+      "type": "textarea",
+      "id": "step3_subtext",
+      "label": "Step 3 sentence under headline",
+      "default": "Your recipes are done for you.\nTweak anything you want, or leave them just as they are."
+    },
+    {
+      "type": "header",
+      "content": "Buttons & Fine-Tune Info"
+    },
+    {
+      "type": "text",
+      "id": "back_btn_label",
+      "label": "Back button label",
+      "default": "← Back"
+    },
+    {
+      "type": "text",
+      "id": "add_to_cart_btn_label",
+      "label": "Add to cart button label",
+      "default": "Add my flowers to cart →"
+    },
+    {
+      "type": "text",
+      "id": "tailor_btn_label",
+      "label": "Fine-tune button label (Step 3 card)",
+      "default": "Have a florist fine-tune it for free"
+    },
+    {
+      "type": "text",
+      "id": "tailor_bar_btn_label",
+      "label": "Fine-tune button label (desktop bottom bar)",
+      "default": "Fine-tune"
+    },
+    {
+      "type": "text",
+      "id": "tailor_mobile_link_label",
+      "label": "Fine-tune link label (mobile bottom bar)",
+      "default": "Have a florist fine-tune it for free →"
+    },
+    {
+      "type": "textarea",
+      "id": "tailor_help_text",
+      "label": "Fine-tune question mark (?) text",
+      "default": "Send us what you built. A florist will adjust the amounts, swap flowers, match your colors, or fit it to your budget. It’s free, and nothing is ordered until you say so."
+    },
+    {
+      "type": "text",
+      "id": "tailor_subnote_text",
+      "label": "Short note under fine-tune button",
+      "default": "Free. A florist adjusts your plan before you order."
+    },
+    {
+      "type": "text",
+      "id": "tailor_modal_title",
+      "label": "Fine-tune form title",
+      "default": "Have a florist fine-tune it"
+    },
+    {
+      "type": "textarea",
+      "id": "tailor_modal_intro",
+      "label": "Fine-tune form intro sentence",
+      "default": "No need to re-enter your flowers, we’ll receive everything you built. Just share a few details so we can tailor it to your needs."
+    },
+    {
+      "type": "text",
+      "id": "email_later_btn_label",
+      "label": "Email quote button label",
+      "default": "Email it to myself for later"
+    }
+  ],
   "presets": [
     {
       "name": "DIY Quote Builder"
