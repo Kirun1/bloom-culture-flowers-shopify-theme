@@ -866,11 +866,13 @@
   function trackGA4Event(eventName, params) {
     params = params || {};
     try {
+      window.dataLayer = window.dataLayer || [];
+      window.dataLayer.push(Object.assign({ event: eventName }, params));
       if (typeof window.gtag === 'function') {
         window.gtag('event', eventName, params);
       }
-      if (window.dataLayer && Array.isArray(window.dataLayer)) {
-        window.dataLayer.push(Object.assign({ event: eventName }, params));
+      if (window.Shopify && window.Shopify.analytics && typeof window.Shopify.analytics.publish === 'function') {
+        window.Shopify.analytics.publish(eventName, params);
       }
       console.log('[GA4 Event]', eventName, params);
     } catch (e) {
@@ -1297,7 +1299,14 @@
           return fetch('/cart/update.js', {
             method: 'POST',
             headers: { 'Content-Type': 'application/json' },
-            body: JSON.stringify({ note: 'Your cart is based on the recommended quantities from your Build Your Own Package recipes, designed to give you enough flowers for the arrangements you built. If you reduce any quantities, we can\u0027t be held responsible for shortfalls.', attributes: { 'DIY Recipe Plan': summaryText } })
+            body: JSON.stringify({
+              note: 'Your cart is based on the recommended quantities from your Build Your Own Package recipes, designed to give you enough flowers for the arrangements you built. If you reduce any quantities, we can\u0027t be held responsible for shortfalls.',
+              attributes: {
+                'DIY Recipe Plan': summaryText,
+                'bcf_builder_order': 'true',
+                'bcf_builder_quote_total': String(Math.round(sumData.total || 0))
+              }
+            })
           });
         });
       })
@@ -1465,18 +1474,27 @@
       var v2=(document.getElementById('leadEmail2').value||'').trim();
       if(v.toLowerCase()!==v2.toLowerCase()){ if(le) le.textContent='Those emails don\u2019t match \u2014 please double-check.'; document.getElementById('leadEmail2').focus(); return; }
       if(le) le.textContent='';
-      leadName=nm; leadEmail=v;
-      trackGA4Event('byop_click_email_lead', { event_category: 'BYOP Builder' });
+      var leadSubmitBtn=lf.querySelector('button[type="submit"]');
+      if(leadSubmitBtn){ leadSubmitBtn.disabled=true; leadSubmitBtn.textContent='Sending...'; }
+      var leadSum=buildSummary();
       /* === BLOOM CULTURE INTEGRATION CODE — DO NOT OVERWRITE === */
       fetch('https://mvrcmtbvfvmigjloxcva.supabase.co/functions/v1/quote-email',{
         method:'POST',
         headers:{'Content-Type':'application/json','Authorization':'Bearer eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6Im12cmNtdGJ2ZnZtaWdqbG94Y3ZhIiwicm9sZSI6ImFub24iLCJpYXQiOjE3ODA1MTMxMTMsImV4cCI6MjA5NjA4OTExM30.eJrX0esqVIXST_-xY5D-XYBF8fHQwYkbp_qylqlDEWg'},
-        body:JSON.stringify({type:'lead',name:leadName,email:leadEmail,order:buildSummary()})
-      }).catch(function(err){ console.warn('[BCF] Lead email failed:',err); });
+        body:JSON.stringify({type:'lead',name:nm,email:v,order:leadSum})
+      }).then(function(res){
+        if(!res.ok) throw new Error('HTTP ' + res.status);
+        leadName=nm; leadEmail=v;
+        trackGA4Event('byop_click_email_lead', { event_category: 'BYOP Builder', quote_value: Math.round(leadSum.total || 0) });
+        saveState();
+        var sl=document.getElementById('softLead'); if(sl) sl.innerHTML='<span class="slok">&#10003; Sent to '+escHtml(leadEmail)+'. It\u2019s in your inbox, ready when you are.</span>';
+        var elb=document.getElementById('emailLaterBtn'); if(elb) elb.classList.remove('on');
+      }).catch(function(err){
+        console.warn('[BCF] Lead email failed:',err);
+        if(le) le.textContent='Could not send email right now. Please try again.';
+        if(leadSubmitBtn){ leadSubmitBtn.disabled=false; leadSubmitBtn.textContent='Send it to me'; }
+      });
       /* === END BLOOM CULTURE INTEGRATION CODE === */
-      saveState();
-      var sl=document.getElementById('softLead'); if(sl) sl.innerHTML='<span class="slok">&#10003; Sent to '+leadEmail+'. It’s in your inbox, ready when you are.</span>';
-      var elb=document.getElementById('emailLaterBtn'); if(elb) elb.classList.remove('on');
     }); }
     bindLeadForm();
     /* === BLOOM CULTURE INTEGRATION CODE — DO NOT OVERWRITE === */
@@ -1652,7 +1670,6 @@
         submitBtn.disabled = true;
         submitBtn.textContent = tlrSelectedFiles.length ? 'Uploading vision photos...' : 'Sending request...';
       }
-      trackGA4Event('byop_click_tailor_request', { event_category: 'BYOP Builder', image_count: tlrSelectedFiles.length });
 
       var supabaseAnonKey = 'eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6Im12cmNtdGJ2ZnZtaWdqbG94Y3ZhIiwicm9sZSI6ImFub24iLCJpYXQiOjE3ODA1MTMxMTMsImV4cCI6MjA5NjA4OTExM30.eJrX0esqVIXST_-xY5D-XYBF8fHQwYkbp_qylqlDEWg';
       var uploadPromises = tlrSelectedFiles.map(function(file, idx) {
@@ -1706,8 +1723,12 @@
             imageUrls: payload.imageUrls,
             summary: payload.summary
           })
+        }).then(function(res) {
+          if (!res.ok) throw new Error('Quote email failed with HTTP ' + res.status);
+          return res;
         });
       }).then(function() {
+        trackGA4Event('byop_click_tailor_request', { event_category: 'BYOP Builder', image_count: tlrSelectedFiles.length, quote_value: Math.round(sum.total || 0) });
         document.getElementById('tlrForm').style.display = 'none';
         var d = document.querySelector('#bcfTailor .tlr-sum'); if (d) d.style.display = 'none';
         var lead = document.querySelector('#bcfTailor .tlr-lead'); if (lead) lead.style.display = 'none';
