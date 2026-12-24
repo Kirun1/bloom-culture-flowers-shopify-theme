@@ -113,6 +113,41 @@
     margin: 0 !important;
     padding: 0 !important;
   }
+  #bcfBirdMount #birdchime-slots-box .bcdp-methods-container:has(> .bcdp-method-wrap:only-child) {
+    display: none !important;
+  }
+  #bcfBirdMount #birdchime-slots-box .birdchime-calender-header {
+    margin-top: 0 !important;
+  }
+  .bcf-terms-nowrap {
+    white-space: nowrap;
+  }
+  @media (max-width: 768px) {
+    shopify-chat,
+    #ShopifyChat,
+    #shopify-chat {
+      display: none !important;
+      visibility: hidden !important;
+      pointer-events: none !important;
+    }
+    html .aa-cc-body-fix-compliance-part.aa-cc-bottom-left,
+    html .aa-cc-body-fix-compliance-part.aa-mm-cc-bottom-left {
+      top: calc(var(--bcf-header-bottom, 74px) + 6px) !important;
+      left: 6px !important;
+      right: auto !important;
+      bottom: auto !important;
+    }
+    html #aa-cc-fix-icon-body,
+    html #aa-cc-fix-icon-body:hover,
+    html #aa-cc-fix-icon-body:focus {
+      top: calc(var(--bcf-header-bottom, 74px) + 6px) !important;
+      left: 6px !important;
+      right: auto !important;
+      bottom: auto !important;
+      transform: scale(0.58);
+      transform-origin: top left;
+    }
+  }
 
   /* Bigger, clearer Terms checkbox */
   .bcf-terms-row {
@@ -508,7 +543,7 @@
                       </div>
 
                       <em class="cart__note">
-                        {{- 'cart.general.subtotal_note' | t -}}
+                        Shipping is free. Taxes and discount codes are calculated at checkout.
                       </em>
                     </div>
                 {%- endcase -%}
@@ -525,6 +560,28 @@
 (function () {
   'use strict';
 
+  function updateCartHeaderMetrics() {
+    var candidates = document.querySelectorAll('header-component, [data-header-sticky], .header-sections, .site-header, header');
+    var bottom = 0;
+    for (var i = 0; i < candidates.length; i++) {
+      var r = candidates[i].getBoundingClientRect();
+      if (r.height > 20 && r.height < 220 && r.bottom > bottom && r.top <= 120) {
+        bottom = Math.round(r.bottom);
+      }
+    }
+    if (bottom < 74) bottom = 74;
+    if (bottom > 160) bottom = 160;
+    document.documentElement.style.setProperty('--bcf-header-bottom', bottom + 'px');
+  }
+  updateCartHeaderMetrics();
+  window.addEventListener('resize', updateCartHeaderMetrics);
+  var _cartHdrTick = false;
+  window.addEventListener('scroll', function () {
+    if (_cartHdrTick) return;
+    _cartHdrTick = true;
+    requestAnimationFrame(function () { _cartHdrTick = false; updateCartHeaderMetrics(); });
+  }, { passive: true });
+
   var form = document.getElementById('cartForm');
   if (!form) return;
 
@@ -532,6 +589,14 @@
   var birdMount = document.getElementById('bcfBirdMount');
   var dateStatus = document.getElementById('bcfDateStatus');
   var termsStep = document.getElementById('bcfCartStepTerms');
+  if (termsStep) {
+    var termsLbl = termsStep.querySelector('.bcf-acceptance-label');
+    if (termsLbl) {
+      termsLbl.innerHTML = termsLbl.innerHTML
+        .replace(/(?:\u00a0|&nbsp;|&#160;)(<a\b)/gi, ' $1')
+        .replace(/(<a\b[^>]*>[\s\S]*?<\/a>)\s*\./gi, '<span class="bcf-terms-nowrap">$1.</span>');
+    }
+  }
   var termsStatus = document.getElementById('bcfTermsStatus');
   var termsCheckbox = document.getElementById('acceptance');
   var termsHiddenAttr = document.getElementById('bcfAcceptedTermsAttr');
