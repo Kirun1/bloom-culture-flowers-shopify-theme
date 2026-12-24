@@ -614,7 +614,7 @@
   "tailorHelpText": {{ section.settings.tailor_help_text | default: 'Send us what you built. A florist will adjust the amounts, swap flowers, match your colors, or fit it to your budget. It’s free, and nothing is ordered until you say so.' | json }},
   "tailorSubnoteText": {{ section.settings.tailor_subnote_text | default: 'Free. A florist adjusts your plan before you order.' | json }},
   "tailorModalTitle": {{ section.settings.tailor_modal_title | default: 'Have a florist fine-tune it' | json }},
-  "tailorModalIntro": {{ section.settings.tailor_modal_intro | default: 'No need to re-enter your flowers, we’ll receive everything you built. Just share a few details so we can tailor it to your needs.' | json }},
+  "tailorModalIntro": {{ section.settings.tailor_modal_intro | default: 'No need to re-enter your flowers, we’ll receive everything you built. Just share a few details so we can fine-tune it to your needs.' | json }},
   "emailLaterBtnLabel": {{ section.settings.email_later_btn_label | default: 'Email it to myself for later' | json }}
 }
 </script>
@@ -842,7 +842,7 @@
     tailorHelpText: 'Send us what you built. A florist will adjust the amounts, swap flowers, match your colors, or fit it to your budget. It\u2019s free, and nothing is ordered until you say so.',
     tailorSubnoteText: 'Free. A florist adjusts your plan before you order.',
     tailorModalTitle: 'Have a florist fine-tune it',
-    tailorModalIntro: 'No need to re-enter your flowers, we\u2019ll receive everything you built. Just share a few details so we can tailor it to your needs.',
+    tailorModalIntro: 'No need to re-enter your flowers, we\u2019ll receive everything you built. Just share a few details so we can fine-tune it to your needs.',
     emailLaterBtnLabel: 'Email it to myself for later'
   };
   try {
@@ -1543,13 +1543,13 @@
           '</div>'+
           '<label class="tlr-f"><span>Budget range *</span><select id="tlrBudget" required>'+
               '<option value="" disabled selected>Select a range</option>'+
-              '<option>$500 – $800</option>'+
-              '<option>$800 – $1,200</option>'+
-              '<option>$1,200 – $1,600</option>'+
-              '<option>$1,600 – $2,000</option>'+
-              '<option>$2,000 – $2,500</option>'+
-              '<option>$2,500 – $3,000</option>'+
-              '<option>$3,000 – $4,000</option>'+
+              '<option>$500 to $800</option>'+
+              '<option>$800 to $1,200</option>'+
+              '<option>$1,200 to $1,600</option>'+
+              '<option>$1,600 to $2,000</option>'+
+              '<option>$2,000 to $2,500</option>'+
+              '<option>$2,500 to $3,000</option>'+
+              '<option>$3,000 to $4,000</option>'+
               '<option>$4,000+</option>'+
           '</select></label>'+
           '<div class="tlr-needs"><span class="tlr-needs-q">What do you need help with? *</span>'+
@@ -1560,7 +1560,7 @@
             '<label class="tlr-ck"><input type="checkbox" class="tlrNeed" value="A flower or piece not listed here" /><span>A flower or piece not listed here</span></label>'+
             '<label class="tlr-ck"><input type="checkbox" class="tlrNeed" value="Overall guidance, I am not sure" /><span>Overall guidance, I’m not sure where to start</span></label>'+
           '</div>'+
-          '<label class="tlr-f"><span>Tell us exactly what you need tailored *</span><textarea id="tlrNote" rows="3" required placeholder="What is not working, what you want changed, must-have or skip flowers, quantities, specific pieces..."></textarea></label>'+
+          '<label class="tlr-f"><span>Tell us exactly what you need fine-tuned *</span><textarea id="tlrNote" rows="3" required placeholder="What is not working, what you want changed, must-have or skip flowers, quantities, specific pieces..."></textarea></label>'+
           '<div class="tlr-f"><span>Help us better understand your vision or what you need</span>'+
             '<input type="file" id="tlrFileInput" accept="image/jpeg,image/png,image/webp,image/heic,image/heif" multiple style="display:none;" />'+
             '<div class="tlr-upload-box" id="tlrDropzone">'+
@@ -1733,7 +1733,7 @@
         var d = document.querySelector('#bcfTailor .tlr-sum'); if (d) d.style.display = 'none';
         var lead = document.querySelector('#bcfTailor .tlr-lead'); if (lead) lead.style.display = 'none';
         var ttl = document.querySelector('#bcfTailor .vgal-title'); if (ttl) ttl.textContent = '';
-        document.getElementById('tlrOk').innerHTML = '<div class="tlr-okmsg"><img class="tlr-oklogo" src="https://cdn.shopify.com/s/files/1/0750/7984/4147/files/bcf_favicon.png?v=1765476178" alt="Bloom Culture" /><span class="tlr-okhead">Your request is on its way.</span><span class="tlr-oksub">We’ve got everything you built, and a copy will be sent to your inbox. We’ll be in touch soon with your tailored quote.</span></div>';
+        document.getElementById('tlrOk').innerHTML = '<div class="tlr-okmsg"><img class="tlr-oklogo" src="https://cdn.shopify.com/s/files/1/0750/7984/4147/files/bcf_favicon.png?v=1765476178" alt="Bloom Culture" /><span class="tlr-okhead">Your request is on its way.</span><span class="tlr-oksub">We’ve got everything you built, and a copy will be sent to your inbox. We’ll be in touch soon with your fine-tuned quote.</span></div>';
       }).catch(function(err) {
         console.warn('[BCF] Tailor request failed:', err);
         if (teErr) teErr.textContent = 'Upload or submission failed. Please try again.';
@@ -2058,7 +2058,7 @@
       "type": "textarea",
       "id": "tailor_modal_intro",
       "label": "Fine-tune form intro sentence",
-      "default": "No need to re-enter your flowers, we’ll receive everything you built. Just share a few details so we can tailor it to your needs."
+      "default": "No need to re-enter your flowers, we’ll receive everything you built. Just share a few details so we can fine-tune it to your needs."
     },
     {
       "type": "text",
